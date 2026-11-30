@@ -1,0 +1,12 @@
+{
+  "config": {
+    // Tables and long sentences make strict line length impractical in docs.
+    "MD013": false,
+    // Allow inline HTML (e.g. <details>) in documentation.
+    "MD033": false,
+    // Issue templates start with YAML front matter, not a heading.
+    "MD041": false,
+    // Column alignment in tables is cosmetic and noisy to maintain.
+    "MD060": false
+  }
+}
