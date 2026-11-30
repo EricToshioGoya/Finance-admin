@@ -3,7 +3,7 @@
 Web application for personal finance management: track monthly income, expenses
 and investments, and follow your net worth through clean, dynamic charts.
 
-> **Status:** Phase 0 — repository setup. No runnable code yet.
+> **Status:** Phase 1 — problem and context. No runnable code yet.
 
 ## Goal
 
@@ -63,8 +63,8 @@ See [`docs/conventions.md`](docs/conventions.md) and [`CLAUDE.md`](CLAUDE.md).
 
 | Phase | Deliverables                                                       | Status      |
 |-------|--------------------------------------------------------------------|-------------|
-| 0     | Repository setup, constitution, conventions, CI                    | In progress |
-| 1     | Problem and context: vision, audience, scope, benchmark            | Planned     |
+| 0     | Repository setup, constitution, conventions, CI                    | Done        |
+| 1     | Problem and context: vision, audience, scope, benchmark            | In review   |
 | 2     | Requirements (EARS), glossary, use cases, domain model             | Planned     |
 | 3     | Architecture, ADRs, security (SSDLC), testing strategy             | Planned     |
 | 4     | Implementation in vertical slices (S1–S9), deploy                  | Planned     |
