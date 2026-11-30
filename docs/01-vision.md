@@ -147,3 +147,46 @@ the project as a portfolio piece.
 | Shared or family accounts | Not planned |
 | Credit card statements and installments | Not planned |
 | Tax calculation (income tax is only an expense category) | Not planned |
+
+## 7. Benchmark
+
+Products compared by public positioning (official pages, app stores and press, consulted in November 2026).
+Prices are omitted on purpose: sources disagree and plans change often.
+
+| Criterion | Mobills | Organizze | Kinvo | Gorila (GorilaVIEW) | Spreadsheet |
+|-----------|---------|-----------|-------|---------------------|-------------|
+| Main focus | Expense control | Expense control | Investment consolidation | Investment consolidation | General purpose |
+| Income and expense tracking | ● | ● | Not the focus | Not the focus | Manual |
+| Investment tracking | Not the focus | Not advertised | ● (B3 integration) | ● (B3 integration) | Manual |
+| Available-to-invest guidance | Not advertised | Not advertised | Not advertised | Not advertised | Manual formulas |
+| Net worth (cash + investments) | Account balances only | Account balances only | Investments only | Investments only | Manual |
+| Multi-currency consolidation | Not advertised | Not advertised | Not advertised | Not advertised | Manual |
+| Bank / broker sync | ● (paid plan) | ● (paid plan) | ● | ● | No |
+| Interface | Feature-rich | Simple | Analytics-heavy | Analytics-heavy | Depends on the author |
+| Pricing model | Free + premium | Free + paid plans | Free (limited assets) + premium | Free + Pro | Free |
+| Ownership | Toro Investimentos (since 2021) | Independent | BTG Pactual (since 2021) | Independent | — |
+
+"Not advertised" means the feature was not found in public material; it does not prove absence.
+
+### Conclusions
+
+The market splits into **expense trackers** and **investment consolidators**; none of
+the products analyzed connects the whole monthly cycle in a single flow.
+Finance Admin's differentiators:
+
+1. **Whole cycle in one flow:** income → expenses → available balance → investments → net worth.
+2. **"You have X available to invest":** contributions are limited to the real available balance.
+3. **Net worth computed automatically** from cash balance and asset values, with history.
+4. **Multi-currency** (BRL, USD, EUR) consolidated with the official PTAX rate.
+5. **Clean interface:** few elements per screen, charts instead of tables.
+6. **Fully editable categories** and **bilingual interface** (pt-BR / en-US).
+
+Accepted gaps in the alpha: no bank or broker synchronization and no market quotes
+(entries are manual).
+
+### Sources
+
+- [Mobills — App Store](https://apps.apple.com/BR/app/id921838244) · [Mobills — plans](https://www.mobills.com.br/planos/)
+- [Organizze — App Store](https://apps.apple.com/BR/app/id677699286) · [Canaltech: Organizze or Mobills](https://canaltech.com.br/apps/organizze-ou-mobills-qual-aplicativo-melhor-para-controlar-gastos/)
+- [Kinvo — App Store](https://apps.apple.com/BR/app/id1327335329) · [B3 Bora Investir: apps that consolidate portfolios](https://borainvestir.b3.com.br/objetivos-financeiros/investir-melhor/organize-seus-investimentos-4-apps-que-consolidam-sua-carteira/) · [Startups: BTG buys Kinvo](https://startups.com.br/noticias/primo-rico-vai-mudar-de-app-btg-compra-o-kinvo/)
+- [GorilaVIEW — official page](https://gorila.com.br/view) · [Gorila for investors](https://gorila.com.br/para-investidores)
