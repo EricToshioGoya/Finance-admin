@@ -96,3 +96,54 @@ the project as a portfolio piece.
 | Docs, demo, CI | | | | ● |
 
 ● primary use · ○ occasional use
+
+## 6. Scope of the alpha
+
+### In scope
+
+| ID | Requirement |
+|----|-------------|
+| RF-01 | Sign-up and login with e-mail and password; each user sees only their own data |
+| RF-02 | Categories of three kinds — income source, expense category, investment type — created, renamed and archived by the user |
+| RF-03 | Default editable category set created at sign-up |
+| RF-04 | A category with entries cannot be deleted: the user archives it or moves its entries; renaming applies to the whole history |
+| RF-05 | Income entry: amount, currency, date, source, description |
+| RF-06 | Expense entry: amount, currency, date, category, description |
+| RF-07 | Recurring entries, copied to the next month on first access and editable |
+| RF-08 | Investment assets (e.g. "CDB Bank X" of type CDB) |
+| RF-09 | Contribution limited to the accumulated available balance ("You have X available to invest") |
+| RF-10 | Redemption; the redeemed amount returns to the cash balance |
+| RF-11 | Manual update of an asset's current value, with history |
+| RF-12 | Net worth = cash balance + current value of assets |
+| RF-13 | Currencies BRL, USD and EUR, consolidated in the user's base currency using the PTAX rate |
+| RF-14 | Dashboard with 5 dynamic charts: income by source, expenses by category, monthly income × expenses × investments, net worth over time, allocation by investment type |
+| RF-15 | Savings rate indicator (% of income invested in the month) |
+| RF-16 | Month and period selector on every screen |
+| RF-17 | Interface in pt-BR and en-US, switched by a toggle with the Brazil 🇧🇷 and USA 🇺🇸 flags |
+
+| ID | Non-functional requirement |
+|----|----------------------------|
+| RNF-01 | Clean, minimal design with little information per screen |
+| RNF-02 | Monetary values as `Decimal`, never `float` |
+| RNF-03 | Security: argon2 password hashing, OWASP Top 10, LGPD |
+| RNF-04 | Domain test coverage ≥ 80% |
+| RNF-05 | Green CI required to merge |
+| RNF-06 | Responsive layout (desktop and mobile browsers) |
+
+### Out of scope (deferred)
+
+| Item | Planned for |
+|------|-------------|
+| Business mode | After the alpha |
+| Bank / Open Finance synchronization | Future |
+| Statement import (CSV / OFX) | Future |
+| Market quotes and automatic profitability (B3, Treasury) | Future |
+| Budgets per category with alerts | Future |
+| Goals (e.g. emergency fund) | Future |
+| Net worth projection (compound interest, scenarios) | Future |
+| Report export | Future |
+| Native mobile app | Not planned |
+| Currencies other than BRL, USD and EUR | Not planned |
+| Shared or family accounts | Not planned |
+| Credit card statements and installments | Not planned |
+| Tax calculation (income tax is only an expense category) | Not planned |
