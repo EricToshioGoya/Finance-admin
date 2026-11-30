@@ -49,3 +49,50 @@ bank app, a spending app, a broker or portfolio app, and often a spreadsheet.
 | Hosting | Free tier — to be confirmed in Phase 3 |
 | Compliance | LGPD: personal financial data; collect only what the features require |
 | Timeline | No fixed deadline; delivery by phases with review at the end of each |
+
+## 5. Target audience and user profiles
+
+**Primary audience:** individuals in Brazil with regular income who invest or
+want to start investing, and who value a simple interface over feature overload.
+
+**Secondary stakeholder:** technical reviewers (recruiters, engineers) evaluating
+the project as a portfolio piece.
+
+### P1 — Ana, the young professional investor
+
+- **Profile:** 27, software engineer; salary plus small dividend income.
+- **Goal:** know exactly how much she can invest each month and see her net worth grow.
+- **Pain:** uses three apps and a spreadsheet; numbers never match.
+
+### P2 — Carlos, the multi-income earner
+
+- **Profile:** 45, manager; salary, rental income and dividends; part of his assets in USD.
+- **Goal:** a consolidated view of income sources and total net worth in BRL.
+- **Pain:** converts foreign-currency values by hand; information is scattered.
+
+### P3 — Júlia, the beginner
+
+- **Profile:** 23, first job; does not invest yet.
+- **Goal:** understand where her money goes and start investing what is left.
+- **Pain:** finance apps overwhelm her with information and features.
+
+### P4 — Reviewer (secondary stakeholder)
+
+- **Profile:** technical recruiter or engineer assessing the repository.
+- **Goal:** judge engineering quality within minutes.
+- **Needs:** clear README, live demo, traceable specs, tests and decisions.
+
+### Profiles × alpha modules
+
+| Module | P1 Ana | P2 Carlos | P3 Júlia | P4 Reviewer |
+|--------|:------:|:---------:|:--------:|:-----------:|
+| Income | ● | ● | ● | |
+| Expenses | ● | ● | ● | |
+| Categories | ○ | ○ | ● | |
+| Investments | ● | ● | ○ | |
+| Net worth | ● | ● | ○ | |
+| Multi-currency | | ● | | |
+| Dashboard | ● | ● | ● | ● |
+| Docs, demo, CI | | | | ● |
+
+● primary use · ○ occasional use
