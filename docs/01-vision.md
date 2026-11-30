@@ -190,3 +190,48 @@ Accepted gaps in the alpha: no bank or broker synchronization and no market quot
 - [Organizze — App Store](https://apps.apple.com/BR/app/id677699286) · [Canaltech: Organizze or Mobills](https://canaltech.com.br/apps/organizze-ou-mobills-qual-aplicativo-melhor-para-controlar-gastos/)
 - [Kinvo — App Store](https://apps.apple.com/BR/app/id1327335329) · [B3 Bora Investir: apps that consolidate portfolios](https://borainvestir.b3.com.br/objetivos-financeiros/investir-melhor/organize-seus-investimentos-4-apps-que-consolidam-sua-carteira/) · [Startups: BTG buys Kinvo](https://startups.com.br/noticias/primo-rico-vai-mudar-de-app-btg-compra-o-kinvo/)
 - [GorilaVIEW — official page](https://gorila.com.br/view) · [Gorila for investors](https://gorila.com.br/para-investidores)
+
+## 8. Preliminary main flow
+
+The monthly cycle that guides the MVP. Detailed use cases come in Phase 2.
+
+```mermaid
+flowchart LR
+    A[Log in] --> B[Select month]
+    B --> C[Recurring entries generated]
+    C --> D[Register income]
+    D --> E[Register expenses]
+    E --> F["You have X available to invest"]
+    F --> G[Contribute to assets]
+    G --> H[Update asset values / redeem]
+    H --> I[Net worth and charts updated]
+```
+
+### Main flow
+
+1. The user logs in; the dashboard opens on the current month.
+2. On the first access to a new month, recurring entries from the previous month are copied (editable).
+3. The user registers or confirms income entries by source.
+4. The user registers expenses by category.
+5. The system shows the accumulated available balance: **"You have X available to invest"**.
+6. The user records contributions to investment assets, each limited to X.
+7. Optionally, the user updates the current value of assets or records a redemption.
+8. The system recalculates net worth and refreshes the charts.
+
+### Exceptions
+
+| ID | Situation | Expected behavior |
+|----|-----------|-------------------|
+| E1 | Expenses greater than income | Month balance and accumulated balance may become negative; shown with a subtle highlight |
+| E2 | Available balance ≤ 0 | Contributions are not allowed; the user is informed |
+| E3 | Contribution greater than available balance | Rejected; the message shows the available amount |
+| E4 | Redemption greater than the asset's current value | Rejected |
+| E5 | Entry in USD or EUR | Converted to the base currency with the PTAX rate of the entry date |
+| E6 | Archived category | Not selectable for new entries; history is kept |
+| E7 | Deleting a category with entries | Blocked; the user archives it or moves its entries |
+
+### Open questions (to be decided in Phase 2)
+
+- **PTAX without a rate for the date** (weekends and holidays): use the last available business day rate?
+- **PTAX service unavailable:** save the entry with a pending rate and retry, or block the entry?
+- **Asset value after a contribution:** should a contribution automatically increase the asset's current value?

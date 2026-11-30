@@ -57,7 +57,7 @@ tests/               Integration and end-to-end tests
 
 ## 5. Current phase
 
-**Phase 0 — Setup.** No application code yet. Next: Phase 1 (problem and context).
+**Phase 1 — Problem and context** (`docs/01-vision.md`). No application code yet. Next: Phase 2 (requirements and modeling).
 
 ## 6. Open items for v1 of this constitution
 
