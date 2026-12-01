@@ -21,6 +21,7 @@ Added to the alpha from the idea backlog:
 |------|-------|
 | Budgets per category with alerts | [#7](https://github.com/EricToshioGoya/Finance-admin/issues/7) |
 | Financial goals (e.g. emergency fund) | [#8](https://github.com/EricToshioGoya/Finance-admin/issues/8) |
+| Retirement planner (projection and goal) | [#49](https://github.com/EricToshioGoya/Finance-admin/issues/49) |
 | Liabilities (loans and financing) | [#16](https://github.com/EricToshioGoya/Finance-admin/issues/16) |
 | Dark mode | [#17](https://github.com/EricToshioGoya/Finance-admin/issues/17) |
 | Observability (structured logs, metrics, health check) | [#29](https://github.com/EricToshioGoya/Finance-admin/issues/29) |

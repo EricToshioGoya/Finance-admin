@@ -223,18 +223,32 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RF-23.5 | WHEN the progress of a goal reaches 100%, the system SHALL mark it as achieved; WHEN it falls below 100% again, the system SHALL mark it as in progress. |
 | RF-23.6 | WHEN the user archives or deletes a goal, the system SHALL keep the linked assets unchanged. |
 
+### RF-24 — Retirement planner
+
+| ID | Requirement |
+|----|-------------|
+| RF-24.1 | WHEN the user opens the retirement planner, the system SHALL prefill the parameters with the defaults of RB-29, including the current invested amount equal to the sum of the current values of all assets in the base currency. |
+| RF-24.2 | The system SHALL allow the user to edit every parameter within the limits of RB-29. |
+| RF-24.3 | WHEN the user runs a projection with a monthly contribution and a contribution period, the system SHALL compute the gross accumulated amount, the income tax, the inflation loss, the free spending amount in today's money (RB-26) and the equivalent monthly income (RB-27). |
+| RF-24.4 | WHEN a projection is computed, the system SHALL show a chart that splits the gross accumulated amount into income tax, inflation loss and free spending, with the value and the percentage of each part. |
+| RF-24.5 | WHEN the user runs a goal with a desired monthly income in today's money and a retirement year, the system SHALL compute the required monthly contribution (RB-28). |
+| RF-24.6 | IF the current invested amount alone already reaches the goal, THEN the system SHALL show a required contribution of zero and indicate that the goal is already reached. |
+| RF-24.7 | IF the retirement year is not later than the current year, or the income mode is perpetual and the real net return of RB-27 is zero or negative, THEN the system SHALL show no result and explain the reason. |
+| RF-24.8 | WHEN the user saves a scenario with a name, the system SHALL persist its parameters and results; WHEN the user lists scenarios, the system SHALL show them side by side for comparison; WHEN the user deletes a scenario, the system SHALL remove it. |
+| RF-24.9 | The system SHALL display, next to every result, a note stating that the values are estimates based on the chosen parameters and not investment advice. |
+
 ## Non-functional requirements (RNF)
 
 | ID | Category | Requirement |
 |----|----------|-------------|
-| RNF-01 | Performance | The system SHALL answer 95% of the requests of the main actions (login, list entries, save a record, load the dashboard) in less than 2 s, with 24 months and 1,000 records per workspace, excluding calls to the exchange-rate service. |
+| RNF-01 | Performance | The system SHALL answer 95% of the requests of the main actions (login, list entries, save a record, load the dashboard) in less than 2 s, with 24 months and 1,000 records per workspace, excluding calls to Central Bank services; a retirement goal calculation SHALL complete in less than 500 ms. |
 | RNF-02 | Precision | The system SHALL compute money with exact decimal arithmetic, never binary floating point; store amounts with 2 decimal places and exchange rates with 4; round converted amounts half-to-even to 2 decimal places. |
 | RNF-03 | Security | The system SHALL hash passwords with argon2id; require passwords of at least 12 characters different from the e-mail; serve the deployed application only over HTTPS; protect session cookies against CSRF; escape user content against XSS; end sessions after 60 minutes of inactivity. IF 5 failed logins occur for the same e-mail within 15 minutes, THEN the system SHALL block logins for that e-mail for 15 minutes. |
-| RNF-04 | Privacy (LGPD) | The system SHALL collect only the e-mail and the data the user enters; SHALL NOT use tracking cookies or third-party analytics; requests to the exchange-rate service SHALL contain only currency and date. |
+| RNF-04 | Privacy (LGPD) | The system SHALL collect only the e-mail and the data the user enters; SHALL NOT use tracking cookies or third-party analytics; requests to Central Bank services (exchange rates and Focus survey) SHALL contain no personal data. |
 | RNF-05 | Usability | The system SHALL meet WCAG 2.1 AA contrast in both themes; the dashboard SHALL show at most 4 indicators, 5 charts and one line of budget and goal alerts; from the dashboard, an income or expense entry SHALL be registrable with at most 3 clicks besides typing; validation messages SHALL appear next to the invalid field. |
 | RNF-06 | Compatibility | The system SHALL work on the two latest versions of Chrome, Edge, Firefox and Safari, on screens 360 px wide or larger without horizontal scrolling. |
 | RNF-07 | Observability | The system SHALL write structured JSON logs with a request ID and no personal data; expose health and readiness endpoints; expose metrics with request count, error count and latency per route. |
-| RNF-08 | Reliability | The system SHALL use a relational database with versioned migrations; the deployed database SHALL have an automated daily backup kept for 7 days; calls to the exchange-rate service SHALL time out after 5 s without preventing the record from being saved. |
+| RNF-08 | Reliability | The system SHALL use a relational database with versioned migrations; the deployed database SHALL have an automated daily backup kept for 7 days; calls to Central Bank services SHALL time out after 5 s without preventing records from being saved or simulations from running with fallback values. |
 | RNF-09 | Maintainability | The domain layer SHALL have at least 80% test coverage; lint, type checking and tests SHALL pass in CI before any merge into `main`. |
 | RNF-10 | Internationalization | Every interface text SHALL come from translation files; CI SHALL fail if a key is missing in pt-BR or en-US. |
 
@@ -266,6 +280,11 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RB-22 | An asset is linked to at most one goal. Goal progress = Σ current values of linked assets, in the base currency ÷ target amount × 100, rounded to 1 decimal place. | RF-23 |
 | RB-23 | Suggested monthly contribution = (target amount − Σ current values of linked assets) ÷ number of months from the current month to the deadline month, inclusive; zero when the goal is achieved. | RF-23 |
 | RB-24 | Category order and appearance (icon and color) are defined per kind by the user; new categories go to the end of their kind. | RF-02 |
+| RB-25 | Annual rates convert to monthly rates as (1 + annual rate)^(1/12) − 1. Calculations use decimal arithmetic with 28 significant digits; values are rounded half-to-even to 2 decimal places only for display. | RF-24 |
+| RB-26 | **Projection.** Starting from the current invested amount *P₀*, for each month *m* of the contribution period: balance = balance × (1 + monthly return) + contribution(*m*), where contribution(*m*) = *C* × (1 + annual inflation)^⌊(*m* − 1) / 12⌋ when inflation adjustment is on, else *C*. Gross accumulated amount *FV* = final balance; total contributed = *P₀* + Σ contributions; income tax = max(*FV* − total contributed, 0) × tax rate; net amount = *FV* − income tax; free spending = net amount ÷ (1 + annual inflation)^years; inflation loss = net amount − free spending. Therefore *FV* = income tax + inflation loss + free spending. | RF-24 |
+| RB-27 | **Retirement income.** Real net annual return = (1 + annual return × (1 − tax rate)) ÷ (1 + annual inflation) − 1, converted to monthly by RB-25 (*i*). Perpetual mode: monthly income = free spending × *i*, valid only when *i* > 0. Fixed-period mode over *N* years: monthly income = free spending × *i* ÷ (1 − (1 + *i*)^(−12*N*)), or free spending ÷ 12*N* when *i* = 0. Income is expressed in today's money. | RF-24 |
+| RB-28 | **Goal.** Contribution period = retirement year − current year, in years. Required free spending = the capital that produces the desired monthly income under RB-27 (inverse formula). Required monthly contribution = the smallest *C*, rounded up to 2 decimal places, whose projection (RB-26) reaches the required free spending; found by bisection because the result grows with *C*. | RF-24 |
+| RB-29 | **Defaults and limits.** Annual return 10% (−10% to 50%); annual inflation = median IPCA expectation for the next 12 months from the Central Bank Focus survey, else the last value obtained, else 4.5% (−10% to 50%); income-tax rate on gains 15% (0% to 27.5%); inflation adjustment of contributions on; income mode perpetual; contribution period and retirement period 1 to 60 years; monthly contribution ≥ 0. | RF-24 |
 
 ## Appendix A — Default categories
 

@@ -104,6 +104,7 @@ criteria): [personas.md](personas.md).
 | RF-21 | Opening cash balance |
 | RF-22 | Budgets per expense category with editable monthly limits and alerts ([#7](https://github.com/EricToshioGoya/Finance-admin/issues/7)) |
 | RF-23 | Financial goals with editable target, deadline and linked assets ([#8](https://github.com/EricToshioGoya/Finance-admin/issues/8)) |
+| RF-24 | Retirement planner: projection (contribution → free spending after inflation and income tax, with chart) and goal (desired income → required contribution) ([#49](https://github.com/EricToshioGoya/Finance-admin/issues/49)) |
 
 Detailed EARS clauses, non-functional requirements and business rules: [02-requirements.md](02-requirements.md).
 

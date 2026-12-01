@@ -25,6 +25,7 @@ architecture is designed for both from day one.
 | Investments | Assets, contributions guided by the available balance, redemptions, current value |
 | Budgets     | Editable monthly limit per expense category, with alerts                 |
 | Goals       | Editable targets and deadlines, progress from linked assets              |
+| Retirement  | Projection and goal planner, always net of inflation and income tax      |
 | Net worth   | Cash balance + current value of assets − liabilities, with history       |
 | Liabilities | Loans and financing: outstanding balance and payments                    |
 | Dashboard   | Income, expenses, investments and net worth charts; savings rate         |

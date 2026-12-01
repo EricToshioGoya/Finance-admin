@@ -25,6 +25,7 @@ Requirements and rules referenced here: [02-requirements.md](02-requirements.md)
 | **LiabilityBalanceSnapshot** | The outstanding balance of a liability on a date. | date, balance: Money, reason | — |
 | **Budget** | Monthly spending limit of an expense category, valid from a start month. | monthlyLimit: Money, validFrom | spent(month), usage(month) (RB-21) |
 | **Goal** | Financial target with optional deadline, measured by linked assets. | name, targetAmount: Money, deadline, status, archived | progress() (RB-22), suggestedMonthlyContribution() (RB-23) |
+| **RetirementScenario** | A retirement simulation (projection or goal) with its parameters and results; may be saved for comparison. | name, mode, initialAmount: Money, monthlyContribution: Money, contributionYears, retirementYear, desiredMonthlyIncome: Money, annualReturn, annualInflation, taxRate, adjustContributions, incomeMode, retirementYears | project() (RB-25, RB-26), monthlyIncome() (RB-27), requiredContribution() (RB-28) |
 | **ExchangeRate** | Official PTAX selling rate of a currency on a business day (shared reference data). | currency, date, sellingRate | rateFor(currency, date) (RB-14) |
 
 ### Value objects
@@ -48,6 +49,7 @@ Read as "1 *A* has *n* *B*". Composition (◆) means the part does not exist wit
 | 6 | Workspace ◆ Liability | 1 — 0..* | |
 | 7 | Workspace ◆ Budget | 1 — 0..* | |
 | 8 | Workspace ◆ Goal | 1 — 0..* | |
+| 8a | Workspace ◆ RetirementScenario | 1 — 0..* | Only saved scenarios persist (RF-24.8). |
 | 9 | Category **classifies** Entry | 1 Category — 0..* Entry; each Entry has exactly 1 Category | Kind must match: income source ↔ income, expense category ↔ expense. |
 | 10 | Category **types** Asset | 1 — 0..*; each Asset has exactly 1 investment type | |
 | 11 | Category **types** Liability | 1 — 0..*; each Liability has exactly 1 liability type | |
@@ -158,6 +160,19 @@ classDiagram
         progress()
         suggestedMonthlyContribution() Money
     }
+    class RetirementScenario {
+        name
+        mode
+        initialAmount: Money
+        monthlyContribution: Money
+        annualReturn
+        annualInflation
+        taxRate
+        incomeMode
+        project()
+        monthlyIncome() Money
+        requiredContribution() Money
+    }
     class ExchangeRate {
         currency
         date
@@ -177,6 +192,7 @@ classDiagram
     Workspace "1" *-- "0..*" Liability
     Workspace "1" *-- "0..*" Budget
     Workspace "1" *-- "0..*" Goal
+    Workspace "1" *-- "0..*" RetirementScenario
     Category "1" -- "0..*" Entry : classifies
     Category "1" -- "0..*" Asset : types
     Category "1" -- "0..*" Liability : types
@@ -208,6 +224,7 @@ classDiagram
 | RB-19 | User.requestPasswordReset(). |
 | RB-21 | Budget.spent(), usage(). |
 | RB-22, RB-23 | Goal.progress(), suggestedMonthlyContribution(); an Asset belongs to at most one Goal. |
+| RB-25 to RB-29 | RetirementScenario.project(), monthlyIncome(), requiredContribution(); initial amount defaults to the sum of Asset current values. |
 
 ## 5. Traceability: requirement → class → backlog
 
@@ -230,6 +247,7 @@ they are added in Phase 4 with each slice.
 | RF-19 | — | User | [#17](https://github.com/EricToshioGoya/Finance-admin/issues/17) S12 |
 | RF-22 | RB-21 | Budget, Category, Entry | [#7](https://github.com/EricToshioGoya/Finance-admin/issues/7) S14 |
 | RF-23 | RB-22, RB-23 | Goal, Asset | [#8](https://github.com/EricToshioGoya/Finance-admin/issues/8) S15 |
+| RF-24 | RB-25 to RB-29 | RetirementScenario, Workspace, Asset | [#49](https://github.com/EricToshioGoya/Finance-admin/issues/49) S16 |
 | RNF-07 | — | — | [#29](https://github.com/EricToshioGoya/Finance-admin/issues/29) S13 |
 | RNF-01 | — | — | [#46](https://github.com/EricToshioGoya/Finance-admin/issues/46) |
 | RNF-03, RNF-04 | — | — | [#47](https://github.com/EricToshioGoya/Finance-admin/issues/47) |
@@ -280,3 +298,8 @@ Vocabulary used in code, docs and UI. pt-BR terms are the interface translations
 | PTAX | PTAX | Official exchange rate published by the Central Bank of Brazil. |
 | Pending rate | Câmbio pendente | Record whose exchange rate could not be obtained yet (RB-15). |
 | Period | Período | A month or a range of months. |
+| Retirement scenario | Cenário de aposentadoria | A saved retirement simulation (projection or goal). |
+| Free spending | Gasto livre | Accumulated amount after income tax and inflation, in today's money (RB-26). |
+| Inflation loss | Perda inflacionária | Purchasing power lost to inflation until retirement (RB-26). |
+| Real net return | Retorno real líquido | Return after income tax and inflation (RB-27). |
+| Perpetual income | Renda perpétua | Monthly income that preserves the capital in real terms (RB-27). |
