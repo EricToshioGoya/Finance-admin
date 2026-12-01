@@ -6,6 +6,7 @@ Documentation evolves with the project. Each document is created in the phase li
 |--------------------------------------------|-----------------------------------------------------------|-------|
 | [conventions.md](conventions.md)           | Branches, commits, issues, PRs, definition of done        | 0     |
 | [01-vision.md](01-vision.md)               | Vision, problem, audience, scope, benchmark               | 1     |
+| [roadmap.md](roadmap.md)                   | Releases and idea backlog                                 | 1+    |
 | `02-requirements.md`                       | EARS requirements, glossary, use cases                    | 2     |
 | `02-domain-model.md`                       | Conceptual domain model                                   | 2     |
 | `03-architecture.md`                       | Architecture and technical choices                        | 3     |
