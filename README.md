@@ -3,7 +3,7 @@
 Web application for personal finance management: track monthly income, expenses
 and investments, and follow your net worth through clean, dynamic charts.
 
-> **Status:** Phase 1 — problem and context. No runnable code yet.
+> **Status:** Phase 2 — requirements and modeling. No runnable code yet.
 
 ## Goal
 
@@ -22,11 +22,14 @@ architecture is designed for both from day one.
 |-------------|--------------------------------------------------------------------------|
 | Income      | Monthly entries by source, with recurrence                               |
 | Expenses    | Monthly entries by category, with recurrence                             |
-| Investments | Assets, contributions limited to available balance, redemptions, current value |
+| Investments | Assets, contributions guided by the available balance, redemptions, current value |
+| Budgets     | Editable monthly limit per expense category, with alerts                 |
+| Goals       | Editable targets and deadlines, progress from linked assets              |
+| Retirement  | Projection and goal planner net of inflation and tax; BR (SP) and US scenarios |
 | Net worth   | Cash balance + current value of assets − liabilities, with history       |
 | Liabilities | Loans and financing: outstanding balance and payments                    |
 | Dashboard   | Income, expenses, investments and net worth charts; savings rate         |
-| Categories  | Fully user-editable (create, rename, archive, move entries)              |
+| Categories  | Fully user-editable (create, rename, archive, reorder, icon and color)   |
 | Currencies  | BRL, USD, EUR (consolidated using the Central Bank of Brazil PTAX rate)  |
 | Languages   | Portuguese 🇧🇷 / English 🇺🇸 switch                                        |
 | Theme       | Light / dark mode                                                        |
@@ -66,7 +69,7 @@ See [`docs/conventions.md`](docs/conventions.md) and [`CLAUDE.md`](CLAUDE.md).
 | Phase | Deliverables                                                       | Status      |
 |-------|--------------------------------------------------------------------|-------------|
 | 0     | Repository setup, constitution, conventions, CI                    | Done        |
-| 1     | Problem and context: vision, audience, scope, benchmark            | In review   |
-| 2     | Requirements (EARS), glossary, use cases, domain model             | Planned     |
+| 1     | Problem and context: vision, audience, scope, benchmark            | Done        |
+| 2     | Requirements (EARS), glossary, use cases, domain model             | In review   |
 | 3     | Architecture, ADRs, security (SSDLC), testing strategy             | Planned     |
 | 4     | Implementation in vertical slices (S1–S9), deploy                  | Planned     |

@@ -16,8 +16,9 @@ balance and net worth and renders dynamic charts. A **Business** mode is planned
 
 ## 2. Mandatory workflow (Spec-Driven Development)
 
-1. **Spec first.** No behavior is implemented without a clause in a spec under
-   `.specify/specs/`, written in EARS notation and numbered.
+1. **Spec first.** No behavior is implemented without a numbered EARS clause in
+   `docs/02-requirements.md` (catalog, source of truth for IDs) and a slice spec in
+   `.specify/specs/` that references those IDs.
 2. **Plan.** Each spec has a plan in `.specify/plans/` describing the technical approach.
 3. **Tasks.** The plan is broken into tasks in `.specify/tasks/`; each task maps to a GitHub issue
    with acceptance criteria.
@@ -57,7 +58,9 @@ tests/               Integration and end-to-end tests
 
 ## 5. Current phase
 
-**Phase 1 — Problem and context** (`docs/01-vision.md`). No application code yet. Next: Phase 2 (requirements and modeling).
+**Phase 2 — Requirements and modeling** (`docs/personas.md`, `docs/02-requirements.md`,
+`docs/02-domain-model.md`). No application code yet. Use the glossary terms in code.
+Next: use cases (pending course material), then Phase 3 (architecture).
 
 ## 6. Open items for v1 of this constitution
 
