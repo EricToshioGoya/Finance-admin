@@ -37,7 +37,9 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RF-02.2 | WHEN the user renames a category, the system SHALL show the new name on every linked record, including past ones. |
 | RF-02.3 | WHEN the user archives a category, the system SHALL keep its linked records and SHALL NOT offer it for new records. |
 | RF-02.4 | WHEN the user unarchives a category, the system SHALL offer it again for new records. |
-| RF-02.5 | WHEN the user lists categories, the system SHALL group them by kind and indicate the archived ones. |
+| RF-02.5 | WHEN the user lists categories, the system SHALL group them by kind, in the order defined by the user, and indicate the archived ones. |
+| RF-02.6 | WHEN the user reorders the categories of a kind, the system SHALL keep that order in lists, forms and chart legends. |
+| RF-02.7 | WHEN the user chooses an icon and a color for a category from the predefined accessible palette, the system SHALL use them wherever the category appears. |
 
 ### RF-03 — Default categories
 
@@ -61,8 +63,9 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RF-05.1 | WHEN the user registers an income entry with amount, currency, date, income source and optional description, the system SHALL persist it and update the cash balance. |
 | RF-05.2 | WHEN the user edits an income entry, the system SHALL persist the change and recompute the affected balances. |
 | RF-05.3 | WHEN the user deletes an income entry, the system SHALL remove it and recompute the affected balances. |
-| RF-05.4 | IF an income entry violates RB-01, RB-02 or RB-17, or uses an archived source, THEN the system SHALL reject it and indicate the invalid field. |
+| RF-05.4 | IF an income entry violates RB-01 or RB-02, or uses an archived source, THEN the system SHALL reject it and indicate the invalid field. |
 | RF-05.5 | WHEN the user lists income entries, the system SHALL show the entries of the selected period ordered by date, newest first. |
+| RF-05.6 | WHEN an income entry has a date later than today, the system SHALL accept it and show it as scheduled (RB-17). |
 
 ### RF-06 — Expense entries
 
@@ -71,8 +74,9 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RF-06.1 | WHEN the user registers an expense entry with amount, currency, date, expense category and optional description, the system SHALL persist it and update the cash balance. |
 | RF-06.2 | WHEN the user edits an expense entry, the system SHALL persist the change and recompute the affected balances. |
 | RF-06.3 | WHEN the user deletes an expense entry, the system SHALL remove it and recompute the affected balances. |
-| RF-06.4 | IF an expense entry violates RB-01, RB-02 or RB-17, or uses an archived category, THEN the system SHALL reject it and indicate the invalid field. |
+| RF-06.4 | IF an expense entry violates RB-01 or RB-02, or uses an archived category, THEN the system SHALL reject it and indicate the invalid field. |
 | RF-06.5 | WHEN the user lists expense entries, the system SHALL show the entries of the selected period ordered by date, newest first. |
+| RF-06.6 | WHEN an expense entry has a date later than today, the system SHALL accept it and show it as scheduled (RB-17). |
 
 ### RF-07 — Recurring entries
 
@@ -97,10 +101,10 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | ID | Requirement |
 |----|-------------|
 | RF-09.1 | WHILE the user is on the investments screen, the system SHALL display the message "You have X available to invest", where X follows RB-08. |
-| RF-09.2 | WHEN the user records a contribution to an asset with amount and date within the available amount, the system SHALL persist it, reduce the cash balance and increase the asset's current value. |
-| RF-09.3 | IF the contribution amount exceeds the available amount, THEN the system SHALL reject it and show the available amount. |
-| RF-09.4 | IF the available amount is zero or negative, THEN the system SHALL disable new contributions and explain why. |
-| RF-09.5 | IF the exchange rate needed to check a contribution is pending, THEN the system SHALL reject the contribution and ask the user to try again later. |
+| RF-09.2 | WHEN the user records a contribution to an asset with amount and date not greater than the available amount, the system SHALL persist it, reduce the cash balance and increase the asset's current value. |
+| RF-09.3 | IF the contribution amount exceeds the available amount, THEN the system SHALL warn the user, showing the available amount and the resulting cash balance, and SHALL persist the contribution only after explicit confirmation. |
+| RF-09.4 | IF the available amount is zero or negative, THEN the system SHALL keep contributions enabled and show the warning of RF-09.3 for any amount. |
+| RF-09.5 | IF the exchange rate needed to check a contribution is pending, THEN the system SHALL warn that the available amount could not be verified and SHALL persist the contribution only after explicit confirmation. |
 
 ### RF-10 — Redemptions
 
@@ -199,6 +203,26 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RF-21.1 | WHEN the user sets the opening cash balance and its date, the system SHALL include it in the cash balance according to RB-07. |
 | RF-21.2 | WHEN a workspace is created, the system SHALL set the opening cash balance to zero at the creation date. |
 
+### RF-22 — Budgets per expense category
+
+| ID | Requirement |
+|----|-------------|
+| RF-22.1 | WHEN the user sets a monthly limit for an expense category from a given month, the system SHALL apply it to that month and the following ones until it is changed (RB-21). |
+| RF-22.2 | WHEN the user changes or removes a limit from a given month, the system SHALL keep the limits of earlier months unchanged. |
+| RF-22.3 | WHEN the user opens the budgets screen, the system SHALL show, for each category with a limit in the selected month, the amount spent, the limit and the percentage used. |
+| RF-22.4 | WHEN the spending of a category reaches 80% and 100% of its monthly limit, the system SHALL show a discreet alert on the budgets screen and on the dashboard. |
+
+### RF-23 — Financial goals
+
+| ID | Requirement |
+|----|-------------|
+| RF-23.1 | WHEN the user creates a goal with name, target amount and optional deadline, the system SHALL persist it in the base currency. |
+| RF-23.2 | WHEN the user edits the name, target amount, deadline or linked assets of a goal, the system SHALL persist the change and recompute its progress. |
+| RF-23.3 | WHEN the user links assets to a goal, the system SHALL compute its progress according to RB-22. |
+| RF-23.4 | WHERE a goal has a deadline in the future and is not achieved, the system SHALL show the suggested monthly contribution defined by RB-23. |
+| RF-23.5 | WHEN the progress of a goal reaches 100%, the system SHALL mark it as achieved; WHEN it falls below 100% again, the system SHALL mark it as in progress. |
+| RF-23.6 | WHEN the user archives or deletes a goal, the system SHALL keep the linked assets unchanged. |
+
 ## Non-functional requirements (RNF)
 
 | ID | Category | Requirement |
@@ -207,7 +231,7 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RNF-02 | Precision | The system SHALL compute money with exact decimal arithmetic, never binary floating point; store amounts with 2 decimal places and exchange rates with 4; round converted amounts half-to-even to 2 decimal places. |
 | RNF-03 | Security | The system SHALL hash passwords with argon2id; require passwords of at least 12 characters different from the e-mail; serve the deployed application only over HTTPS; protect session cookies against CSRF; escape user content against XSS; end sessions after 60 minutes of inactivity. IF 5 failed logins occur for the same e-mail within 15 minutes, THEN the system SHALL block logins for that e-mail for 15 minutes. |
 | RNF-04 | Privacy (LGPD) | The system SHALL collect only the e-mail and the data the user enters; SHALL NOT use tracking cookies or third-party analytics; requests to the exchange-rate service SHALL contain only currency and date. |
-| RNF-05 | Usability | The system SHALL meet WCAG 2.1 AA contrast in both themes; the dashboard SHALL show at most 4 indicators and 5 charts; from the dashboard, an income or expense entry SHALL be registrable with at most 3 clicks besides typing; validation messages SHALL appear next to the invalid field. |
+| RNF-05 | Usability | The system SHALL meet WCAG 2.1 AA contrast in both themes; the dashboard SHALL show at most 4 indicators, 5 charts and one line of budget and goal alerts; from the dashboard, an income or expense entry SHALL be registrable with at most 3 clicks besides typing; validation messages SHALL appear next to the invalid field. |
 | RNF-06 | Compatibility | The system SHALL work on the two latest versions of Chrome, Edge, Firefox and Safari, on screens 360 px wide or larger without horizontal scrolling. |
 | RNF-07 | Observability | The system SHALL write structured JSON logs with a request ID and no personal data; expose health and readiness endpoints; expose metrics with request count, error count and latency per route. |
 | RNF-08 | Reliability | The system SHALL use a relational database with versioned migrations; the deployed database SHALL have an automated daily backup kept for 7 days; calls to the exchange-rate service SHALL time out after 5 s without preventing the record from being saved. |
@@ -218,14 +242,14 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 
 | ID | Rule | Applied by |
 |----|------|------------|
-| RB-01 | Amounts of entries, contributions, redemptions and payments are greater than zero and have at most 2 decimal places. Opening values, valuations and outstanding balances are greater than or equal to zero. The opening cash balance may be negative. | RF-05, RF-06, RF-08, RF-09, RF-10, RF-11, RF-18, RF-21 |
+| RB-01 | Amounts of entries, contributions, redemptions and payments, budget limits and goal targets are greater than zero and have at most 2 decimal places. Opening values, valuations and outstanding balances are greater than or equal to zero. The opening cash balance may be negative. | RF-05, RF-06, RF-08, RF-09, RF-10, RF-11, RF-18, RF-21, RF-22, RF-23 |
 | RB-02 | Every amount has a currency among BRL, USD and EUR. Movements and valuations of an asset use the asset's currency; payments and snapshots of a liability use the liability's currency. | RF-05, RF-06, RF-09, RF-10, RF-11, RF-13, RF-18 |
 | RB-03 | In the alpha, each user owns exactly one personal workspace; every record belongs to exactly one workspace; a user accesses only the records of their own workspace. | RF-01 and every RF |
 | RB-04 | Category names are unique per kind within a workspace (case-insensitive, ignoring surrounding spaces) and have 1 to 40 characters. | RF-02, RF-03 |
 | RB-05 | A category with linked records cannot be deleted. An archived category cannot be chosen for new records; existing records keep it. | RF-02, RF-04, RF-05, RF-06 |
 | RB-06 | Records can only be moved between categories of the same kind. | RF-04 |
 | RB-07 | Cash balance at date *t* = opening cash balance + Σ income − Σ expenses − Σ contributions + Σ redemptions − Σ liability principal payments, over records dated up to *t*, converted to the base currency. Interest is already counted as an expense entry. Records with a pending rate are excluded. | RF-05, RF-06, RF-09, RF-10, RF-18, RF-21 |
-| RB-08 | Available to invest = cash balance at the last day of the current month. A contribution, converted to the base currency, cannot exceed it; if it is zero or negative, no contribution is allowed. | RF-09 |
+| RB-08 | Available to invest = cash balance at today's date. A contribution that, converted to the base currency, exceeds it is allowed only after explicit confirmation by the user; the cash balance may then become negative. | RF-09 |
 | RB-09 | The current value of an asset is its latest valuation. The opening value creates the first valuation; a contribution adds to the current value, a redemption subtracts from it and a manual update replaces it; each change records a valuation on its date. | RF-08, RF-09, RF-10, RF-11 |
 | RB-10 | A redemption cannot exceed the current value of the asset on the redemption date. | RF-10 |
 | RB-11 | The outstanding balance of a liability is its latest snapshot. The registration creates the first snapshot; a payment subtracts its principal and a manual update replaces it. The principal cannot exceed the outstanding balance. A liability with zero balance is settled. | RF-18 |
@@ -234,10 +258,14 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RB-14 | Conversion uses the PTAX selling rate published by the Central Bank of Brazil for the record date; if no rate was published on that date, the rate of the last previous business day. USD ↔ EUR uses the cross rate through BRL. The rate applied to a record is stored and never changed. Month-end values of assets and liabilities use the month-end rate. | RF-12, RF-13 |
 | RB-15 | A record whose rate could not be obtained is saved with a pending rate, excluded from consolidated values and charts until the rate is obtained, and retried at least once per hour. | RF-09, RF-13 |
 | RB-16 | On the first access in calendar month *M*, for each active series whose latest entry is in an earlier month, the system generates one entry per missing month up to *M*, with the same amount, currency, category and description, on day = min(original day, last day of the month). | RF-07 |
-| RB-17 | Dates of entries, movements and payments cannot be later than the last day of the current month. | RF-05, RF-06, RF-09, RF-10, RF-18 |
+| RB-17 | Records may have any date, including future dates. A record dated after today is *scheduled*: it counts in period totals and charts of its period, and in the cash balance and net worth only from its date onward (RB-07). | RF-05, RF-06, RF-09, RF-10, RF-18 |
 | RB-18 | Savings rate of a period = Σ contributions ÷ Σ income × 100, rounded to 1 decimal place; undefined when Σ income = 0. | RF-15 |
 | RB-19 | A password reset link is single-use and expires after 30 minutes; at most 3 reset requests per e-mail per hour are processed. | RF-20 |
 | RB-20 | Each workspace has exactly one opening cash balance with a date; it defaults to zero at the workspace creation date. | RF-21 |
+| RB-21 | A budget limit belongs to one expense category and is valid from a start month until the next limit of the same category. Spending of a month = Σ expense entries of the category in that month, in the base currency. | RF-22 |
+| RB-22 | An asset is linked to at most one goal. Goal progress = Σ current values of linked assets, in the base currency ÷ target amount × 100, rounded to 1 decimal place. | RF-23 |
+| RB-23 | Suggested monthly contribution = (target amount − Σ current values of linked assets) ÷ number of months from the current month to the deadline month, inclusive; zero when the goal is achieved. | RF-23 |
+| RB-24 | Category order and appearance (icon and color) are defined per kind by the user; new categories go to the end of their kind. | RF-02 |
 
 ## Appendix A — Default categories
 

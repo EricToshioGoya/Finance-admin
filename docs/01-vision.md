@@ -82,14 +82,14 @@ criteria): [personas.md](personas.md).
 | ID | Requirement |
 |----|-------------|
 | RF-01 | Sign-up and login with e-mail and password; each user sees only their own data |
-| RF-02 | Categories of three kinds — income source, expense category, investment type — created, renamed and archived by the user |
+| RF-02 | Categories of four kinds — income source, expense category, investment type, liability type — created, renamed, archived, reordered and customized (icon, color) by the user |
 | RF-03 | Default editable category set created at sign-up |
 | RF-04 | A category with entries cannot be deleted: the user archives it or moves its entries; renaming applies to the whole history |
 | RF-05 | Income entry: amount, currency, date, source, description |
 | RF-06 | Expense entry: amount, currency, date, category, description |
 | RF-07 | Recurring entries, copied to the next month on first access and editable |
 | RF-08 | Investment assets (e.g. "CDB Bank X" of type CDB) |
-| RF-09 | Contribution limited to the accumulated available balance ("You have X available to invest") |
+| RF-09 | Contributions guided by the available balance ("You have X available to invest"); amounts above it require confirmation |
 | RF-10 | Redemption; the redeemed amount returns to the cash balance |
 | RF-11 | Manual update of an asset's current value, with history |
 | RF-12 | Net worth = cash balance + current value of assets − outstanding liabilities |
@@ -100,6 +100,12 @@ criteria): [personas.md](personas.md).
 | RF-17 | Interface in pt-BR and en-US, switched by a toggle with the Brazil 🇧🇷 and USA 🇺🇸 flags |
 | RF-18 | Liabilities (loans, financing): outstanding balance and payments, deducted from net worth ([#16](https://github.com/EricToshioGoya/Finance-admin/issues/16)) |
 | RF-19 | Light/dark theme toggle, defaulting to the system preference ([#17](https://github.com/EricToshioGoya/Finance-admin/issues/17)) |
+| RF-20 | Password recovery by e-mail |
+| RF-21 | Opening cash balance |
+| RF-22 | Budgets per expense category with editable monthly limits and alerts ([#7](https://github.com/EricToshioGoya/Finance-admin/issues/7)) |
+| RF-23 | Financial goals with editable target, deadline and linked assets ([#8](https://github.com/EricToshioGoya/Finance-admin/issues/8)) |
+
+Detailed EARS clauses, non-functional requirements and business rules: [02-requirements.md](02-requirements.md).
 
 | ID | Non-functional requirement |
 |----|----------------------------|
@@ -121,8 +127,6 @@ Release assignment of deferred items: [roadmap.md](roadmap.md).
 | Bank / Open Finance synchronization | Future |
 | Statement import (CSV / OFX) | Beta |
 | Market quotes and automatic profitability (B3, Treasury) | Future |
-| Budgets per category with alerts | Beta |
-| Goals (e.g. emergency fund) | Beta |
 | Net worth projection (compound interest, scenarios) | Future |
 | Report export | Beta |
 | Native mobile app | Not planned |
@@ -158,7 +162,7 @@ the products analyzed connects the whole monthly cycle in a single flow.
 Finance Admin's differentiators:
 
 1. **Whole cycle in one flow:** income → expenses → available balance → investments → net worth.
-2. **"You have X available to invest":** contributions are limited to the real available balance.
+2. **"You have X available to invest":** the real available balance guides every contribution, with a warning when it is exceeded.
 3. **Net worth computed automatically** from cash balance and asset values, with history.
 4. **Multi-currency** (BRL, USD, EUR) consolidated with the official PTAX rate.
 5. **Clean interface:** few elements per screen, charts instead of tables.
@@ -197,7 +201,7 @@ flowchart LR
 3. The user registers or confirms income entries by source.
 4. The user registers expenses by category.
 5. The system shows the accumulated available balance: **"You have X available to invest"**.
-6. The user records contributions to investment assets, each limited to X.
+6. The user records contributions to investment assets; amounts above X require confirmation.
 7. Optionally, the user updates the current value of assets or records a redemption.
 8. The system recalculates net worth and refreshes the charts.
 
@@ -206,8 +210,8 @@ flowchart LR
 | ID | Situation | Expected behavior |
 |----|-----------|-------------------|
 | E1 | Expenses greater than income | Month balance and accumulated balance may become negative; shown with a subtle highlight |
-| E2 | Available balance ≤ 0 | Contributions are not allowed; the user is informed |
-| E3 | Contribution greater than available balance | Rejected; the message shows the available amount |
+| E2 | Available balance ≤ 0 | Contributions remain possible after a warning |
+| E3 | Contribution greater than available balance | Warning with the available amount; saved only after confirmation |
 | E4 | Redemption greater than the asset's current value | Rejected |
 | E5 | Entry in USD or EUR | Converted to the base currency with the PTAX rate of the entry date |
 | E6 | Archived category | Not selectable for new entries; history is kept |

@@ -12,13 +12,15 @@ the order inside each release is decided when the release is planned.
 ## Alpha — Personal mode (in progress)
 
 Scope defined in [01-vision.md § 6](01-vision.md#6-scope-of-the-alpha): income, expenses,
-editable categories, investments with available-to-invest limit and redemptions,
+editable categories, investments guided by the available-to-invest amount, redemptions,
 net worth, BRL/USD/EUR, dashboard with 5 charts, savings rate, pt-BR/en-US.
 
 Added to the alpha from the idea backlog:
 
 | Idea | Issue |
 |------|-------|
+| Budgets per category with alerts | [#7](https://github.com/EricToshioGoya/Finance-admin/issues/7) |
+| Financial goals (e.g. emergency fund) | [#8](https://github.com/EricToshioGoya/Finance-admin/issues/8) |
 | Liabilities (loans and financing) | [#16](https://github.com/EricToshioGoya/Finance-admin/issues/16) |
 | Dark mode | [#17](https://github.com/EricToshioGoya/Finance-admin/issues/17) |
 | Observability (structured logs, metrics, health check) | [#29](https://github.com/EricToshioGoya/Finance-admin/issues/29) |
@@ -29,8 +31,6 @@ Added to the alpha from the idea backlog:
 
 | Idea | Issue |
 |------|-------|
-| Budgets per category with alerts | [#7](https://github.com/EricToshioGoya/Finance-admin/issues/7) |
-| Financial goals (e.g. emergency fund) | [#8](https://github.com/EricToshioGoya/Finance-admin/issues/8) |
 | Month-over-month comparison | [#18](https://github.com/EricToshioGoya/Finance-admin/issues/18) |
 | Free tags across categories | [#19](https://github.com/EricToshioGoya/Finance-admin/issues/19) |
 | Guided onboarding | [#20](https://github.com/EricToshioGoya/Finance-admin/issues/20) |
