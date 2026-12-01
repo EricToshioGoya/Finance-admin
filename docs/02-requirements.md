@@ -227,15 +227,21 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 
 | ID | Requirement |
 |----|-------------|
-| RF-24.1 | WHEN the user opens the retirement planner, the system SHALL prefill the parameters with the defaults of RB-29, including the current invested amount equal to the sum of the current values of all assets in the base currency. |
+| RF-24.1 | WHEN the user opens the retirement planner, the system SHALL preselect the user's default economic scenario and prefill the parameters with its values (RB-30) and the defaults of RB-29, including the current invested amount equal to the sum of the current values of all assets, converted to the scenario's result currency. |
 | RF-24.2 | The system SHALL allow the user to edit every parameter within the limits of RB-29. |
 | RF-24.3 | WHEN the user runs a projection with a monthly contribution and a contribution period, the system SHALL compute the gross accumulated amount, the income tax, the inflation loss, the free spending amount in today's money (RB-26) and the equivalent monthly income (RB-27). |
 | RF-24.4 | WHEN a projection is computed, the system SHALL show a chart that splits the gross accumulated amount into income tax, inflation loss and free spending, with the value and the percentage of each part. |
 | RF-24.5 | WHEN the user runs a goal with a desired monthly income in today's money and a retirement year, the system SHALL compute the required monthly contribution (RB-28). |
 | RF-24.6 | IF the current invested amount alone already reaches the goal, THEN the system SHALL show a required contribution of zero and indicate that the goal is already reached. |
 | RF-24.7 | IF the retirement year is not later than the current year, or the income mode is perpetual and the real net return of RB-27 is zero or negative, THEN the system SHALL show no result and explain the reason. |
-| RF-24.8 | WHEN the user saves a scenario with a name, the system SHALL persist its parameters and results; WHEN the user lists scenarios, the system SHALL show them side by side for comparison; WHEN the user deletes a scenario, the system SHALL remove it. |
+| RF-24.8 | WHEN the user saves a scenario with a name, the system SHALL persist its parameters, its economic scenario and its results; WHEN the user lists scenarios, the system SHALL show them side by side for comparison; WHEN the user deletes a scenario, the system SHALL remove it. |
 | RF-24.9 | The system SHALL display, next to every result, a note stating that the values are estimates based on the chosen parameters and not investment advice. |
+| RF-24.10 | The system SHALL offer the economic scenarios Brazil (São Paulo), USA and Custom in the retirement planner (RB-30). |
+| RF-24.11 | WHEN the user selects an economic scenario, the system SHALL fill the annual return, the annual inflation, the income-tax rate and the result currency with the values of that scenario. |
+| RF-24.12 | WHEN the user edits a parameter filled by an economic scenario, the system SHALL switch the selection to Custom and keep the edited values. |
+| RF-24.13 | WHEN the user sets a default economic scenario in the settings, the system SHALL save it as the user's preference. |
+| RF-24.14 | WHILE the result currency of the selected scenario differs from the base currency, the system SHALL also show each monetary result in the base currency, converted with the latest PTAX rate. |
+| RF-24.15 | The system SHALL show the source and the reference date of the values of the selected economic scenario. |
 
 ## Non-functional requirements (RNF)
 
@@ -284,7 +290,8 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RB-26 | **Projection.** Starting from the current invested amount *P₀*, for each month *m* of the contribution period: balance = balance × (1 + monthly return) + contribution(*m*), where contribution(*m*) = *C* × (1 + annual inflation)^⌊(*m* − 1) / 12⌋ when inflation adjustment is on, else *C*. Gross accumulated amount *FV* = final balance; total contributed = *P₀* + Σ contributions; income tax = max(*FV* − total contributed, 0) × tax rate; net amount = *FV* − income tax; free spending = net amount ÷ (1 + annual inflation)^years; inflation loss = net amount − free spending. Therefore *FV* = income tax + inflation loss + free spending. | RF-24 |
 | RB-27 | **Retirement income.** Real net annual return = (1 + annual return × (1 − tax rate)) ÷ (1 + annual inflation) − 1, converted to monthly by RB-25 (*i*). Perpetual mode: monthly income = free spending × *i*, valid only when *i* > 0. Fixed-period mode over *N* years: monthly income = free spending × *i* ÷ (1 − (1 + *i*)^(−12*N*)), or free spending ÷ 12*N* when *i* = 0. Income is expressed in today's money. | RF-24 |
 | RB-28 | **Goal.** Contribution period = retirement year − current year, in years. Required free spending = the capital that produces the desired monthly income under RB-27 (inverse formula). Required monthly contribution = the smallest *C*, rounded up to 2 decimal places, whose projection (RB-26) reaches the required free spending; found by bisection because the result grows with *C*. | RF-24 |
-| RB-29 | **Defaults and limits.** Annual return 10% (−10% to 50%); annual inflation = median IPCA expectation for the next 12 months from the Central Bank Focus survey, else the last value obtained, else 4.5% (−10% to 50%); income-tax rate on gains 15% (0% to 27.5%); inflation adjustment of contributions on; income mode perpetual; contribution period and retirement period 1 to 60 years; monthly contribution ≥ 0. | RF-24 |
+| RB-29 | **Defaults and limits.** Default economic scenario: Brazil (São Paulo); inflation adjustment of contributions on; income mode perpetual. Limits: annual return and annual inflation −10% to 50%; income-tax rate on gains 0% to 27.5%; contribution period and retirement period 1 to 60 years; monthly contribution ≥ 0. | RF-24 |
+| RB-30 | **Economic scenarios.** **Brazil (São Paulo):** inflation = median IPC-Fipe expectation for the next 12 months from the Central Bank Focus survey, else the IPCA expectation, else the last value obtained, else 4.5%; annual return = (1 + inflation) × (1 + 5% real return) − 1; income-tax rate 15%; result currency BRL; values updated automatically. **USA:** inflation 2.5%; annual return 7%; income-tax rate 15% (federal long-term capital gains); result currency USD; fixed values shown with source and reference date and reviewed at every release. **Custom:** values defined by the user; result currency = base currency. The current invested amount is converted to the result currency with the latest PTAX rate (RB-14). | RF-24 |
 
 ## Appendix A — Default categories
 
