@@ -29,11 +29,18 @@ Scopes: `backend`, `frontend`, `spec`, `docs`, `infra`.
 - One issue per deliverable unit of work.
 - Every issue has: context, **acceptance criteria** (checklist) and, when applicable,
   the spec clause IDs it implements (e.g. `REQ-INC-003`).
-- Labels: `phase-0` … `phase-4`, `type:feature`, `type:docs`, `type:bug`, `type:chore`.
+- Labels: `phase-0` … `phase-4`, `type:feature`, `type:docs`, `type:bug`, `type:chore`, `idea`.
+
+## Ideas
+
+- New ideas are issues labeled `idea` with: problem, proposal and suggested priority.
+- Ideas are never implemented directly. Once approved, the idea is assigned a release in
+  [roadmap.md](roadmap.md) and follows the normal workflow (spec → plan → tasks → branch → PR).
+- Ideas are not kept in long-lived branches.
 
 ## Kanban
 
-GitHub Projects board with columns **Todo → In Progress → In Review → Done**.
+GitHub Projects board with columns **Ideas → Todo → In Progress → In Review → Done**.
 Issues and PRs are added automatically; closed items move to **Done**.
 
 ## Pull requests
