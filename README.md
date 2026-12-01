@@ -23,13 +23,15 @@ architecture is designed for both from day one.
 | Income      | Monthly entries by source, with recurrence                               |
 | Expenses    | Monthly entries by category, with recurrence                             |
 | Investments | Assets, contributions limited to available balance, redemptions, current value |
-| Net worth   | Cash balance + current value of assets, with history                     |
+| Net worth   | Cash balance + current value of assets − liabilities, with history       |
+| Liabilities | Loans and financing: outstanding balance and payments                    |
 | Dashboard   | Income, expenses, investments and net worth charts; savings rate         |
 | Categories  | Fully user-editable (create, rename, archive, move entries)              |
 | Currencies  | BRL, USD, EUR (consolidated using the Central Bank of Brazil PTAX rate)  |
 | Languages   | Portuguese 🇧🇷 / English 🇺🇸 switch                                        |
+| Theme       | Light / dark mode                                                        |
 
-Full requirements: [`docs/`](docs/README.md).
+Full requirements: [`docs/`](docs/README.md). Releases and idea backlog: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Planned stack
 

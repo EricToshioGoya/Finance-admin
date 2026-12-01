@@ -114,12 +114,14 @@ the project as a portfolio piece.
 | RF-09 | Contribution limited to the accumulated available balance ("You have X available to invest") |
 | RF-10 | Redemption; the redeemed amount returns to the cash balance |
 | RF-11 | Manual update of an asset's current value, with history |
-| RF-12 | Net worth = cash balance + current value of assets |
+| RF-12 | Net worth = cash balance + current value of assets − outstanding liabilities |
 | RF-13 | Currencies BRL, USD and EUR, consolidated in the user's base currency using the PTAX rate |
 | RF-14 | Dashboard with 5 dynamic charts: income by source, expenses by category, monthly income × expenses × investments, net worth over time, allocation by investment type |
 | RF-15 | Savings rate indicator (% of income invested in the month) |
 | RF-16 | Month and period selector on every screen |
 | RF-17 | Interface in pt-BR and en-US, switched by a toggle with the Brazil 🇧🇷 and USA 🇺🇸 flags |
+| RF-18 | Liabilities (loans, financing): outstanding balance and payments, deducted from net worth ([#16](https://github.com/EricToshioGoya/Finance-admin/issues/16)) |
+| RF-19 | Light/dark theme toggle, defaulting to the system preference ([#17](https://github.com/EricToshioGoya/Finance-admin/issues/17)) |
 
 | ID | Non-functional requirement |
 |----|----------------------------|
@@ -129,19 +131,22 @@ the project as a portfolio piece.
 | RNF-04 | Domain test coverage ≥ 80% |
 | RNF-05 | Green CI required to merge |
 | RNF-06 | Responsive layout (desktop and mobile browsers) |
+| RNF-07 | Observability: structured logs with request ID, metrics endpoint, health checks ([#29](https://github.com/EricToshioGoya/Finance-admin/issues/29)) |
 
 ### Out of scope (deferred)
+
+Release assignment of deferred items: [roadmap.md](roadmap.md).
 
 | Item | Planned for |
 |------|-------------|
 | Business mode | After the alpha |
 | Bank / Open Finance synchronization | Future |
-| Statement import (CSV / OFX) | Future |
+| Statement import (CSV / OFX) | Beta |
 | Market quotes and automatic profitability (B3, Treasury) | Future |
-| Budgets per category with alerts | Future |
-| Goals (e.g. emergency fund) | Future |
+| Budgets per category with alerts | Beta |
+| Goals (e.g. emergency fund) | Beta |
 | Net worth projection (compound interest, scenarios) | Future |
-| Report export | Future |
+| Report export | Beta |
 | Native mobile app | Not planned |
 | Currencies other than BRL, USD and EUR | Not planned |
 | Shared or family accounts | Not planned |
@@ -235,3 +240,4 @@ flowchart LR
 - **PTAX without a rate for the date** (weekends and holidays): use the last available business day rate?
 - **PTAX service unavailable:** save the entry with a pending rate and retry, or block the entry?
 - **Asset value after a contribution:** should a contribution automatically increase the asset's current value?
+- **Liability payments:** split each payment into principal (reduces the liability) and interest (expense), or treat the whole payment as an expense and update the balance manually?
