@@ -3,7 +3,7 @@
 Web application for personal finance management: track monthly income, expenses
 and investments, and follow your net worth through clean, dynamic charts.
 
-> **Status:** Phase 2 — requirements and modeling. No runnable code yet.
+> **Status:** Phase 3 — architecture and decisions. No runnable code yet.
 
 ## Goal
 
@@ -43,7 +43,7 @@ Full requirements: [`docs/`](docs/README.md). Releases and idea backlog: [`docs/
 - **Quality:** pytest · Vitest · Playwright · GitHub Actions
 - **Infra:** Docker Compose
 
-Stack decisions will be recorded as ADRs in [`docs/adr/`](docs/adr/README.md) during Phase 3.
+Architecture: [`docs/03-architecture.md`](docs/03-architecture.md). Decisions: [`docs/adr/`](docs/adr/README.md).
 
 ## How to run
 
@@ -70,6 +70,6 @@ See [`docs/conventions.md`](docs/conventions.md) and [`CLAUDE.md`](CLAUDE.md).
 |-------|--------------------------------------------------------------------|-------------|
 | 0     | Repository setup, constitution, conventions, CI                    | Done        |
 | 1     | Problem and context: vision, audience, scope, benchmark            | Done        |
-| 2     | Requirements (EARS), glossary, use cases, domain model             | In review   |
-| 3     | Architecture, ADRs, security (SSDLC), testing strategy             | Planned     |
+| 2     | Requirements (EARS), glossary, use cases, domain model             | Done (use cases pending) |
+| 3     | Architecture, ADRs, security (SSDLC), testing strategy             | In review   |
 | 4     | Implementation in vertical slices (S1–S9), deploy                  | Planned     |

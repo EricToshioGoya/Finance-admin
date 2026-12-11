@@ -1,4 +1,4 @@
-# CLAUDE.md — Project Constitution (v0, draft)
+# CLAUDE.md — Project Constitution (v1)
 
 This file is the constitution of **Finance Admin**. Every contributor — human or
 coding agent — must read it before working on the repository. When this file
@@ -10,7 +10,10 @@ Web application for personal finance management (alpha: **Personal** mode).
 Users record income, expenses and investments; the system computes the cash
 balance and net worth and renders dynamic charts. A **Business** mode is planned.
 
-- Requirements and context: `docs/`
+- Requirements and context: `docs/` (catalog of IDs: `docs/02-requirements.md`)
+- Domain vocabulary: glossary in `docs/02-domain-model.md` — use these terms in code
+- Architecture: `docs/03-architecture.md`; security: `docs/03-security.md`;
+  testing: `docs/03-testing-strategy.md`
 - Specs, plans and tasks: `.specify/`
 - Decisions: `docs/adr/`
 
@@ -41,8 +44,38 @@ Traceability chain: **EARS clause → issue → branch → commits → PR → te
    no hard-coded UI strings.
 8. **Small PRs.** One issue per PR whenever possible.
 9. **Clean UI.** Minimal information per screen; new visual elements must justify their presence.
+10. **Dependency rule.** `domain` imports no framework, database or HTTP code; modules use each
+    other only through their `application` layer ([ADR-0001](docs/adr/0001-modular-monolith.md)).
+11. **No security shortcuts.** Never log personal data or amounts; never disable CSRF, auth or
+    workspace scoping; never skip, disable or weaken a test or CI gate to get green.
 
-## 4. Repository map
+## 4. Coding standards
+
+### Python (backend)
+
+- Python 3.12, FastAPI, SQLAlchemy 2.0 (typed ORM), Pydantic v2, Alembic.
+- `ruff` for lint and format (rule sets include `S` security); `mypy --strict` with no untyped defs.
+- Money: the `Money` value object; amounts are `Decimal`; rounding half-to-even at boundaries.
+- Errors: domain raises typed exceptions with a stable code (`<module>.<reason>`, e.g.
+  `contribution.above_available`); the API maps them to RFC 9457 problem details.
+- Time: inject the `Clock`; never call `datetime.now()` in domain or application code.
+- Tests: `test_<clause_id>_<behavior>` (e.g. `test_rf_09_3_...`, `test_rb_07_...`).
+
+### TypeScript (frontend)
+
+- React, TypeScript `strict`, Vite, Tailwind, TanStack Query, Recharts, react-i18next.
+- ESLint and `tsc --noEmit` clean; API types generated from the OpenAPI schema.
+- No business rules or money arithmetic in the frontend; money arrives as decimal strings and is
+  only formatted with `Intl`.
+- Every visible string comes from `src/i18n/<locale>.json`; error codes are translated, never
+  backend sentences.
+
+### API
+
+- `/api/v1`, JSON, money as `{"amount": "<decimal string>", "currency": "<ISO 4217>"}`,
+  ISO 8601 dates, UUID identifiers, problem details for errors.
+
+## 5. Repository map
 
 ```text
 .specify/specs/      EARS specifications (source of truth for behavior)
@@ -56,13 +89,13 @@ src/frontend/        React application
 tests/               Integration and end-to-end tests
 ```
 
-## 5. Current phase
+## 6. Current phase
 
-**Phase 2 — Requirements and modeling** (`docs/personas.md`, `docs/02-requirements.md`,
-`docs/02-domain-model.md`). No application code yet. Use the glossary terms in code.
-Next: use cases (pending course material), then Phase 3 (architecture).
+**Phase 3 — Architecture and decisions** (`docs/03-*.md`, `docs/adr/`). No application code yet.
+Next: Phase 4, implementation in slices starting with S1 (#36). Use cases remain pending
+(course material).
 
-## 6. Open items for v1 of this constitution
+## 7. Open items
 
 - Exact commands to run, test and lint (added with slice S1).
-- Coding standards per language (added in Phase 3 together with the stack ADRs).
+- Proposed ADRs 0005, 0007, 0008 and 0009 await product-owner acceptance.

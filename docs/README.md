@@ -10,7 +10,7 @@ Documentation evolves with the project. Each document is created in the phase li
 | [personas.md](personas.md)                 | Personas (six-field template)                             | 2     |
 | [02-requirements.md](02-requirements.md)   | RF in EARS, RNF, business rules (RB)                      | 2     |
 | [02-domain-model.md](02-domain-model.md)   | Domain model, diagram, traceability, glossary             | 2     |
-| `03-architecture.md`                       | Architecture and technical choices                        | 3     |
+| [03-architecture.md](03-architecture.md)   | Architecture and technical choices                        | 3     |
 | [adr/](adr/README.md)                      | Architecture Decision Records                             | 3+    |
-| `03-security.md`                           | Security and SSDLC                                        | 3     |
-| `03-testing-strategy.md`                   | Testing and quality strategy                              | 3     |
+| [03-security.md](03-security.md)           | Security and SSDLC                                        | 3     |
+| [03-testing-strategy.md](03-testing-strategy.md) | Testing and quality strategy                         | 3     |
