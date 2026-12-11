@@ -28,7 +28,7 @@ class SqlCategoryRepository:
         )
         self._db.flush()
 
-    def list(self, workspace_id: UUID) -> list[Category]:
+    def find(self, workspace_id: UUID) -> list[Category]:
         rows = self._db.scalars(
             select(CategoryRow)
             .where(CategoryRow.workspace_id == workspace_id)
