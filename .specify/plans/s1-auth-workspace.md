@@ -1,7 +1,7 @@
 # Plan: S1 — Authentication and workspace
 
 - **Spec:** `.specify/specs/s1-auth-workspace.md`
-- **Status:** Draft
+- **Status:** Implemented
 
 ## Approach
 

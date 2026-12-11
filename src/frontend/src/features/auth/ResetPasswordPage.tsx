@@ -21,7 +21,7 @@ export function ResetPasswordPage() {
       <div className="space-y-3">
         <h1 className="text-xl font-semibold">{t("auth.reset.invalidTitle")}</h1>
         <p className="text-sm text-muted">{t("auth.reset.invalidText")}</p>
-        <Link to="/forgot-password" className="block text-sm text-accent hover:underline">
+        <Link to="/forgot-password" className="block text-sm text-accent underline underline-offset-4 hover:opacity-80">
           {t("auth.reset.requestNew")}
         </Link>
       </div>

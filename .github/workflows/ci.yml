@@ -105,3 +105,61 @@ jobs:
           python-version: "3.12"
       - name: Every clause of an implemented spec has a test
         run: python scripts/traceability.py
+
+  e2e:
+    name: End to end
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: finance
+          POSTGRES_PASSWORD: finance
+          POSTGRES_DB: finance_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U finance"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      FA_ENVIRONMENT: test
+      FA_DATABASE_URL: postgresql+psycopg://finance:finance@localhost:5432/finance_e2e
+      FA_JOBS_TOKEN: ci-only-token
+      E2E_BASE_URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            src/frontend/package-lock.json
+            tests/e2e/package-lock.json
+      - name: Backend dependencies and migrations
+        working-directory: src/backend
+        run: uv sync --locked && uv run alembic upgrade head
+      - name: Build the web app
+        working-directory: src/frontend
+        run: npm ci && npm run api:types && npm run build
+      - name: Start the API serving the web app (single origin, ADR-0009)
+        working-directory: src/backend
+        run: |
+          FA_FRONTEND_DIST="$GITHUB_WORKSPACE/src/frontend/dist" \
+            nohup uv run uvicorn app.main:create_app --factory --port 8000 > /tmp/api.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8000/api/v1/openapi.json > /dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/api.log
+          exit 1
+      - name: Playwright (critical flows and WCAG 2.1 AA with axe-core)
+        working-directory: tests/e2e
+        run: npm ci && npx playwright install --with-deps chromium && npx playwright test
+      - name: API log on failure
+        if: failure()
+        run: cat /tmp/api.log

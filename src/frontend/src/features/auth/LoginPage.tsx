@@ -38,12 +38,12 @@ export function LoginPage() {
         {t("auth.login.submit")}
       </Button>
       <div className="flex flex-col gap-1 text-sm">
-        <Link to="/forgot-password" className="text-accent hover:underline">
+        <Link to="/forgot-password" className="text-accent underline underline-offset-4 hover:opacity-80">
           {t("auth.login.forgot")}
         </Link>
         <span className="text-muted">
           {t("auth.login.noAccount")}{" "}
-          <Link to="/sign-up" className="text-accent hover:underline">
+          <Link to="/sign-up" className="text-accent underline underline-offset-4 hover:opacity-80">
             {t("auth.login.signUpLink")}
           </Link>
         </span>

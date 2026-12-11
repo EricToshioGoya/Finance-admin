@@ -34,7 +34,7 @@ export function ForgotPasswordPage() {
           </Button>
         </form>
       )}
-      <Link to="/login" className="block text-sm text-accent hover:underline">
+      <Link to="/login" className="block text-sm text-accent underline underline-offset-4 hover:opacity-80">
         {t("auth.forgot.backToLogin")}
       </Link>
     </div>

@@ -57,7 +57,7 @@ export function SignUpPage() {
       </Button>
       <p className="text-sm text-muted">
         {t("auth.signUp.haveAccount")}{" "}
-        <Link to="/login" className="text-accent hover:underline">
+        <Link to="/login" className="text-accent underline underline-offset-4 hover:opacity-80">
           {t("auth.signUp.loginLink")}
         </Link>
       </p>

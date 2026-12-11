@@ -91,8 +91,9 @@ tests/               Integration and end-to-end tests
 
 ## 6. Current phase
 
-**Phase 4 — Implementation in slices**, starting with S1 (#36): spec, plan and tasks in
-`.specify/*/s1-auth-workspace.md`. Use cases remain pending (course material).
+**Phase 4 — Implementation in slices.** S1 (authentication and workspace) is implemented
+(`.specify/*/s1-auth-workspace.md`); next slices follow the backlog (S2 categories, #37).
+Use cases: `docs/02-use-cases.md`.
 
 ## 7. Commands
 
@@ -117,4 +118,13 @@ FA_DATABASE_URL=postgresql+psycopg://finance:finance@localhost:5432/finance_test
 python scripts/traceability.py
 ```
 
-Frontend commands live in `src/frontend/README.md`.
+```bash
+# Frontend (src/frontend; details in src/frontend/README.md)
+cd src/frontend && npm ci
+npm run api:types                          # API types from the backend OpenAPI (needs uv)
+npm run dev                                # http://localhost:5173, /api proxied to :8000
+npm run lint && npm run typecheck && npm test && npm run i18n:check && npm run build
+
+# End to end (tests/e2e; API on :8000 serving src/frontend/dist, see tests/e2e/README.md)
+cd tests/e2e && npm ci && npx playwright install chromium && npx playwright test
+```

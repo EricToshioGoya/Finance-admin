@@ -1,7 +1,7 @@
 # Spec: S1 — Authentication and workspace
 
 - **ID prefix:** clause IDs of the catalog (`docs/02-requirements.md`)
-- **Status:** Draft
+- **Status:** Implemented
 - **Related issues:** #36 (slice), #56 – #62 (tasks)
 
 ## Context
