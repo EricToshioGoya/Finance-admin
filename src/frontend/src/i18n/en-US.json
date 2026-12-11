@@ -1,0 +1,27 @@
+{
+  "app": {
+    "name": "Finance Admin",
+    "tagline": "Income, expenses and investments in one clear place."
+  },
+  "language": {
+    "label": "Language",
+    "ptBR": "Português (Brasil)",
+    "enUS": "English (US)"
+  },
+  "theme": {
+    "label": "Theme",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "home": {
+    "title": "Welcome",
+    "subtitle": "Your workspace will appear here."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again."
+  }
+}

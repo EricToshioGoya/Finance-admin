@@ -60,6 +60,41 @@ jobs:
       - name: Dependency audit (pip-audit)
         run: uv export --frozen --no-dev --no-hashes -o /tmp/requirements.txt && uv run pip-audit --strict -r /tmp/requirements.txt
 
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+      - name: Backend environment for the OpenAPI export
+        working-directory: src/backend
+        run: uv sync --locked
+      - run: npm ci
+      - name: API types generated from the backend OpenAPI schema (contract)
+        run: npm run api:types
+      - name: Lint (ESLint, strict type-checked)
+        run: npm run lint
+      - name: Types (tsc --noEmit)
+        run: npm run typecheck
+      - name: Tests (Vitest)
+        run: npm test
+      - name: Translation keys complete in pt-BR and en-US (RNF-10)
+        run: npm run i18n:check
+      - name: Production build
+        run: npm run build
+      - name: Dependency audit (npm audit)
+        run: npm audit --audit-level=high
+
   traceability:
     name: Traceability
     runs-on: ubuntu-latest

@@ -1,0 +1,27 @@
+{
+  "app": {
+    "name": "Finance Admin",
+    "tagline": "Renda, gastos e investimentos em um só lugar."
+  },
+  "language": {
+    "label": "Idioma",
+    "ptBR": "Português (Brasil)",
+    "enUS": "English (US)"
+  },
+  "theme": {
+    "label": "Tema",
+    "toLight": "Mudar para o tema claro",
+    "toDark": "Mudar para o tema escuro"
+  },
+  "home": {
+    "title": "Bem-vindo",
+    "subtitle": "Seu espaço financeiro aparecerá aqui."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "back": "Voltar ao início"
+  },
+  "errors": {
+    "generic": "Algo deu errado. Tente novamente."
+  }
+}
