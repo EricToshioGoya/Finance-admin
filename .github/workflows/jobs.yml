@@ -1,0 +1,25 @@
+name: Scheduled jobs
+
+# Free hosting tiers sleep when idle, so jobs are triggered from outside (ADR-0009).
+# Runs only once the repository variable API_BASE_URL and the secret FA_JOBS_TOKEN exist.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  session-cleanup:
+    if: ${{ vars.API_BASE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Remove expired sessions
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+          FA_JOBS_TOKEN: ${{ secrets.FA_JOBS_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error --retry 3 --retry-delay 20 \
+            -X POST -H "Authorization: Bearer ${FA_JOBS_TOKEN}" \
+            "${API_BASE_URL}/api/internal/jobs/session-cleanup"
