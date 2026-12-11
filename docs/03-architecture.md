@@ -4,7 +4,12 @@ How the alpha is built. Decisions and their trade-offs are recorded as ADRs in
 [`adr/`](adr/README.md); requirements in [02-requirements.md](02-requirements.md);
 domain concepts in [02-domain-model.md](02-domain-model.md).
 
-## 1. Architectural drivers
+## 1. Architectural drivers and technical decisions
+
+### Drivers
+
+The requirements, rules and scenarios that weigh most on the structure (inputs: requirements,
+domain model and [use cases](02-use-cases.md)).
 
 | Driver | Source | Architectural consequence |
 |--------|--------|---------------------------|
@@ -15,7 +20,35 @@ domain concepts in [02-domain-model.md](02-domain-model.md).
 | Revocable sessions, password reset ends sessions | RF-20.2, RNF-03 | Server-side sessions in the database ([ADR-0005](adr/0005-authentication-sessions.md)) |
 | p95 < 2 s with 1,000 records | RNF-01 | Balances computed on read with indexed aggregates ([ADR-0008](adr/0008-derived-values-on-read.md)) |
 | Bilingual UI, clean design | RF-17, RNF-05, RNF-10 | Backend returns error codes, frontend translates ([ADR-0006](adr/0006-frontend-stack.md)) |
-| Solo developer, free hosting | Constraints | One deployable backend, one static frontend, one database ([ADR-0009](adr/0009-deployment.md)) |
+| Solo developer, free hosting | Constraints | One deployable service serving API and web app from one origin, one database ([ADR-0009](adr/0009-deployment.md)) |
+
+### Technical decisions
+
+Concrete choices that answer the drivers. **ADR rule (reversibility):** a decision gets an ADR
+when undoing it would require a data migration or rewriting a layer; cheap-to-reverse decisions
+are recorded only here.
+
+| ID | Decision | Driver | Origin | ADR |
+|----|----------|--------|--------|-----|
+| DA-01 | Modular monolith; `domain / application / infrastructure / api` layers per module; domain free of frameworks; boundaries enforced by import-linter | Testable rules, solo developer | RNF-09, constraints, domain model | [0001](adr/0001-modular-monolith.md) |
+| DA-02 | Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2 | Decimal math, OpenAPI, data/ML evolution | RNF-02, RF-24, roadmap #26–#28 | [0002](adr/0002-backend-stack.md) |
+| DA-03 | PostgreSQL 16 with `NUMERIC` amounts, constraints mirroring rules (unique names, one workspace per user) | Exact money, integrity, monthly aggregates | RNF-02, RB-03, RB-04, RB-07 | [0003](adr/0003-postgresql.md) |
+| DA-04 | `Money` value object; decimal strings in JSON; the browser only formats | Exact money in every layer | RNF-02, RB-01, RB-02 | [0004](adr/0004-money-representation.md) |
+| DA-05 | Server-side sessions, `HttpOnly` cookie, CSRF header, identifier rotation, idle 60 min / absolute 12 h | Revocation on reset, throttling | RF-20.2, RNF-03, UC-02, UC-03 | [0005](adr/0005-authentication-sessions.md) |
+| DA-06 | React SPA, typed translation keys, theme by CSS variables, no inline scripts | Bilingual instant switch, clean UI, CSP | RF-17, RF-19, RNF-05, RNF-10 | [0006](adr/0006-frontend-stack.md) |
+| DA-07 | Central Bank data through ports, immutable rate cache, jobs triggered by an external scheduler with advisory lock | External service may fail; API may sleep | RB-14, RB-15, RB-30, RNF-08, UC-12 | [0007](adr/0007-central-bank-data.md) |
+| DA-08 | Cash balance, net worth, budgets and goal progress computed on read with indexed aggregates | Consistency under edits and back-dated or scheduled records | RB-07, RB-13, RB-17, RB-21 – RB-23, RNF-01 | [0008](adr/0008-derived-values-on-read.md) |
+| DA-09 | Single origin: the API serves the built web app; free-tier container and database; encrypted daily `pg_dump` | Zero cost, first-party cookies, backups | SC-6, RNF-08, DA-05 | [0009](adr/0009-deployment.md) |
+| DA-10 | Every repository method requires `workspace_id`; access to another workspace answers "not found"; isolation test per endpoint | Strict data isolation | RB-03, SEC-07 | — |
+| DA-11 | The exchange rate applied to a record is stored with it and never recomputed | Stable history, auditable conversions | RB-14, RB-15 | — |
+| DA-12 | Operations that need confirmation return `409` with code and data; the client repeats with `confirm=true` | Freedom with safety (warn, not block) | RF-09.3 – RF-09.5, UC-06 | — |
+| DA-13 | Errors as RFC 9457 problem details with stable codes; generic codes for authentication failures | Translated messages, no information leak | RNF-10, RF-01.4, RF-20.1 | — |
+| DA-14 | API types generated from the OpenAPI schema in CI, not committed; a breaking API change fails the frontend type check | Contract between backend and frontend work | Constitution (coding standards) | — |
+| DA-15 | `Clock` port injected; no direct calls to the system time in domain or application code | Deterministic tests of dates and expiries | RB-16, RB-17, RB-19, RNF-03 | — |
+| DA-16 | Recurring entries generated on the first access in a month, idempotent per series and month | No background job needed for recurrence | RF-07.2, RB-16, UC-05 | — |
+| DA-17 | Retirement math in `Decimal` (28 digits); goal solved by bisection on the monotonic projection | Exact, fast (< 500 ms) and testable | RB-25 – RB-28, RNF-01 | — |
+| DA-18 | Login throttling by e-mail hash; dummy password verification for unknown e-mails | Brute force and user enumeration | RNF-03, RF-01.4, SEC-04 | — |
+| DA-19 | Traceability report in CI: every clause of an implemented spec needs a test named after it | Spec as source of truth | Method (SDD), RNF-09 | — |
 
 ## 2. Context
 
