@@ -7,7 +7,7 @@ import { Dialog } from "../../shared/ui/Dialog";
 import { useCategories, useCreateCategory, useReorderCategories, useUpdateCategory } from "./api";
 import { CategoryForm } from "./CategoryForm";
 import { DeleteCategoryDialog } from "./DeleteCategoryDialog";
-import { CATEGORY_KINDS, categoriesOfKind, DEFAULT_COLOR, DEFAULT_ICON, type Category, type CategoryKind } from "./model";
+import { CATEGORY_KINDS, categoriesOfKind, DEFAULT_COLOR, DEFAULT_ICON, reorderedIds, type Category, type CategoryKind } from "./model";
 import { CategoryBadge } from "./CategoryBadge";
 
 type Editing = { mode: "create" } | { mode: "edit"; category: Category } | null;
@@ -26,13 +26,10 @@ export function CategoriesPage() {
   const { active, archived } = categoriesOfKind(categories.data ?? [], kind);
   const rowError = update.error ?? reorder.error;
 
-  function move(index: number, delta: -1 | 1) {
-    const ids = active.map((c) => c.id);
-    const [moved] = ids.splice(index, 1);
-    if (moved === undefined) return;
-    ids.splice(index + delta, 0, moved);
-    // The order request carries every category of the kind, archived ones included (plan S2).
-    reorder.mutate({ kind, ids: [...ids, ...archived.map((c) => c.id)] });
+  function move(id: string, delta: -1 | 1) {
+    // Every category of the kind, archived ones included and kept in place (plan and spec S2).
+    const ids = reorderedIds(categories.data ?? [], kind, id, delta);
+    if (ids !== null) reorder.mutate({ kind, ids });
   }
 
   function closeForm() {
@@ -84,10 +81,10 @@ export function CategoriesPage() {
               <li key={c.id} className="flex items-center gap-3 px-3 py-2">
                 <CategoryBadge icon={c.icon} color={c.color} />
                 <span className="min-w-0 flex-1 truncate">{c.name}</span>
-                <IconButton label={t("categories.moveUp", { name: c.name })} disabled={i === 0 || reorder.isPending} onClick={() => { move(i, -1); }}>
+                <IconButton label={t("categories.moveUp", { name: c.name })} disabled={i === 0 || reorder.isPending} onClick={() => { move(c.id, -1); }}>
                   <ChevronUp size={18} />
                 </IconButton>
-                <IconButton label={t("categories.moveDown", { name: c.name })} disabled={i === active.length - 1 || reorder.isPending} onClick={() => { move(i, 1); }}>
+                <IconButton label={t("categories.moveDown", { name: c.name })} disabled={i === active.length - 1 || reorder.isPending} onClick={() => { move(c.id, 1); }}>
                   <ChevronDown size={18} />
                 </IconButton>
                 <IconButton label={t("categories.edit", { name: c.name })} onClick={() => { setEditing({ mode: "edit", category: c }); }}>
