@@ -169,6 +169,7 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RF-17.2 | WHEN the user selects a language, the system SHALL switch every interface text and the number, date and currency formats to pt-BR or en-US without reloading the page. |
 | RF-17.3 | WHEN the user selects a language, the system SHALL save it as the user's preference. |
 | RF-17.4 | WHEN a visitor without a saved preference opens the system, the system SHALL use pt-BR if the browser language is Portuguese and en-US otherwise. |
+| RF-17.5 | WHEN a visitor signs up, the system SHALL save the interface language in use as the user's preference. |
 
 ### RF-18 — Liabilities
 
@@ -249,7 +250,7 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 |----|----------|-------------|
 | RNF-01 | Performance | The system SHALL answer 95% of the requests of the main actions (login, list entries, save a record, load the dashboard) in less than 2 s, with 24 months and 1,000 records per workspace, excluding calls to Central Bank services; a retirement goal calculation SHALL complete in less than 500 ms. |
 | RNF-02 | Precision | The system SHALL compute money with exact decimal arithmetic, never binary floating point; store amounts with 2 decimal places and exchange rates with 4; round converted amounts half-to-even to 2 decimal places. |
-| RNF-03 | Security | The system SHALL hash passwords with argon2id; require passwords of at least 12 characters different from the e-mail; serve the deployed application only over HTTPS; protect session cookies against CSRF; escape user content against XSS; end sessions after 60 minutes of inactivity. IF 5 failed logins occur for the same e-mail within 15 minutes, THEN the system SHALL block logins for that e-mail for 15 minutes. |
+| RNF-03 | Security | The system SHALL hash passwords with argon2id; require passwords of at least 12 characters different from the e-mail; serve the deployed application only over HTTPS; protect session cookies against CSRF; escape user content against XSS; end sessions after 60 minutes of inactivity or 12 hours after login, whichever comes first; issue a new session identifier at every login and password change. IF 5 failed logins occur for the same e-mail within 15 minutes, THEN the system SHALL block logins for that e-mail for 15 minutes. |
 | RNF-04 | Privacy (LGPD) | The system SHALL collect only the e-mail and the data the user enters; SHALL NOT use tracking cookies or third-party analytics; requests to Central Bank services (exchange rates and Focus survey) SHALL contain no personal data. |
 | RNF-05 | Usability | The system SHALL meet WCAG 2.1 AA contrast in both themes; the dashboard SHALL show at most 4 indicators, 5 charts and one line of budget and goal alerts; from the dashboard, an income or expense entry SHALL be registrable with at most 3 clicks besides typing; validation messages SHALL appear next to the invalid field. |
 | RNF-06 | Compatibility | The system SHALL work on the two latest versions of Chrome, Edge, Firefox and Safari, on screens 360 px wide or larger without horizontal scrolling. |

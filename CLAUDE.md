@@ -91,9 +91,8 @@ tests/               Integration and end-to-end tests
 
 ## 6. Current phase
 
-**Phase 3 — Architecture and decisions** (`docs/03-*.md`, `docs/adr/`). No application code yet.
-Next: Phase 4, implementation in slices starting with S1 (#36). Use cases remain pending
-(course material).
+**Phase 4 — Implementation in slices**, starting with S1 (#36): spec, plan and tasks in
+`.specify/*/s1-auth-workspace.md`. Use cases remain pending (course material).
 
 ## 7. Open items
 
