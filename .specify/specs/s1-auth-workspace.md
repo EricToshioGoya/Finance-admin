@@ -26,6 +26,7 @@ the catalog wins.
 | RF-01.3 | WHEN a user submits correct credentials, the system SHALL start an authenticated session. |
 | RF-01.4 | IF the credentials are invalid, THEN the system SHALL deny access with a message that does not reveal whether the e-mail exists. |
 | RF-01.5 | WHEN a user logs out, the system SHALL end the session. |
+| RF-01.6 | WHEN a sign-up succeeds, the system SHALL start an authenticated session for the new user. |
 | RF-03.1 | WHEN a workspace is created, the system SHALL create the default categories in the user's language. |
 | RF-17.4 | WHEN a visitor without a saved preference opens the system, the system SHALL use pt-BR if the browser language is Portuguese and en-US otherwise. |
 | RF-17.5 | WHEN a visitor signs up, the system SHALL save the interface language in use as the user's preference. |
@@ -68,6 +69,7 @@ PostgreSQL. Names are indicative; each clause keeps at least one test with its I
 | RF-01.3 | `integration/identity/test_login.py::test_rf_01_3_correct_credentials_start_session` |
 | RF-01.4 | `integration/identity/test_login.py::test_rf_01_4_invalid_credentials_same_error_for_unknown_email` |
 | RF-01.5 | `integration/identity/test_logout.py::test_rf_01_5_logout_ends_session` |
+| RF-01.6 | `integration/identity/test_sign_up.py::test_rf_01_1_sign_up_creates_user_and_workspace` (session cookie); `src/frontend/src/features/auth/auth.test.tsx` (`rf_01_6`) |
 | RF-03.1 | `unit/identity/test_default_categories.py::test_rf_03_1_default_categories_in_user_language` |
 | RF-03.1 | `integration/identity/test_sign_up.py::test_rf_03_1_sign_up_creates_default_categories` |
 | RF-17.4 | `src/frontend/src/i18n/detect.test.ts` — `rf_17_4 uses pt-BR for Portuguese browsers` |
