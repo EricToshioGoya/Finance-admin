@@ -91,8 +91,9 @@ tests/               Integration and end-to-end tests
 
 ## 6. Current phase
 
-**Phase 4 — Implementation in slices.** S1 (authentication and workspace) is implemented
-(`.specify/*/s1-auth-workspace.md`); next slices follow the backlog (S2 categories, #37).
+**Phase 4 — Implementation in slices.** S1 (authentication and workspace) and S2 (categories)
+are implemented (`.specify/*/s1-auth-workspace.md`, `.specify/*/s2-categories.md`); next slices
+follow the backlog (S3 income and expense entries, #38).
 Use cases: `docs/02-use-cases.md`.
 
 ## 7. Commands

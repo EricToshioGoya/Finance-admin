@@ -83,7 +83,7 @@ All must pass before merge into `main` (RNF-09, constitution rule 5):
 
 ## 7. Critical end-to-end flows
 
-1. Sign up → default categories exist → log out → log in.
+1. Sign up → default categories exist → log out → log in (`tests/e2e/specs/auth.spec.ts`, `categories.spec.ts`).
 2. Register income and expenses → dashboard indicators update.
 3. Contribute above the available amount → warning → confirm → cash balance negative.
 4. Register a liability → pay with interest → interest expense appears → net worth updates.
