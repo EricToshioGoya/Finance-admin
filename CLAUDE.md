@@ -98,4 +98,3 @@ Next: Phase 4, implementation in slices starting with S1 (#36). Use cases remain
 ## 7. Open items
 
 - Exact commands to run, test and lint (added with slice S1).
-- Proposed ADRs 0005, 0007, 0008 and 0009 await product-owner acceptance.
