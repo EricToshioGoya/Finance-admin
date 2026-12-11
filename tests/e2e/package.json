@@ -1,0 +1,17 @@
+{
+  "name": "finance-admin-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "typescript": "~5.9"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}
