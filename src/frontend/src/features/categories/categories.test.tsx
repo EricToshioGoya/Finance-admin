@@ -139,7 +139,7 @@ describe("Categories screen", () => {
     expect(await screen.findByRole("button", { name: "Archive Housing" })).toBeInTheDocument();
   });
 
-  it("rf_02_6 reorders with every category of the kind, archived ones included", async () => {
+  it("rf_02_6 reorders with every category of the kind, archived ones kept in place", async () => {
     const calls = fakeApi();
     renderApp("/categories");
     await userEvent.click(await screen.findByRole("button", { name: "Move Food down" }));
@@ -186,6 +186,15 @@ describe("Categories screen", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Archive instead" }));
 
     expect(await screen.findByRole("button", { name: "Restore Food" })).toBeInTheDocument();
+  });
+
+  it("rf_03_2 default categories are renamed, archived and deleted like any other", async () => {
+    // "Food" and "Housing" are default categories created at sign-up (RF-03.1).
+    fakeApi();
+    renderApp("/categories");
+    expect(await screen.findByRole("button", { name: "Edit Food" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Archive Food" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Delete Food" })).toBeEnabled();
   });
 
   it("rf_02_1 shows the categories screen in Portuguese", async () => {
