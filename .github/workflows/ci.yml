@@ -15,3 +15,47 @@ jobs:
         with:
           node-version: 22
       - run: npx --yes markdownlint-cli2@0.24.0 "**/*.md" "#node_modules"
+
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/backend
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: finance
+          POSTGRES_PASSWORD: finance
+          POSTGRES_DB: finance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U finance"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      FA_ENVIRONMENT: test
+      FA_DATABASE_URL: postgresql+psycopg://finance:finance@localhost:5432/finance_test
+      FA_JOBS_TOKEN: ci-only-token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Format and lint (ruff, including S security rules)
+        run: uv run ruff format --check . && uv run ruff check .
+      - name: Types (mypy --strict)
+        run: uv run mypy app tests migrations
+      - name: Architecture boundaries (import-linter)
+        run: uv run lint-imports
+      - name: Migrations apply and match the models
+        run: uv run alembic upgrade head && uv run alembic check
+      - name: Tests
+        run: uv run pytest --cov --cov-report=term-missing
+      - name: Domain coverage >= 80% (RNF-09)
+        run: uv run coverage report --include='app/*/domain/*' --fail-under=80
+      - name: Dependency audit (pip-audit)
+        run: uv export --frozen --no-dev --no-hashes -o /tmp/requirements.txt && uv run pip-audit --strict -r /tmp/requirements.txt
