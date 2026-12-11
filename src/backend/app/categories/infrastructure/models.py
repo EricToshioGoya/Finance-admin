@@ -32,3 +32,5 @@ class CategoryRow(Base):
     position: Mapped[int]
     archived: Mapped[bool]
     created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    icon: Mapped[str] = mapped_column(String(32))  # token of Appendix B (RF-02.7)
+    color: Mapped[str] = mapped_column(String(16))  # token of Appendix B (RF-02.7)
