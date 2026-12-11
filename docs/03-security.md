@@ -29,8 +29,8 @@ Security is designed in, not added later. Controls trace to RNF-03 (security), R
 | ID | Control | Traces to |
 |----|---------|-----------|
 | SEC-01 | Passwords hashed with argon2id; minimum 12 characters, different from the e-mail | RNF-03 |
-| SEC-02 | Server-side sessions; random 256-bit identifiers stored hashed; idle timeout 60 minutes; all sessions ended on password reset | RNF-03, RF-20.2, [ADR-0005](adr/0005-authentication-sessions.md) |
-| SEC-03 | Cookies `HttpOnly`, `Secure`, `SameSite=Lax`; CSRF token header on POST/PUT/PATCH/DELETE | RNF-03 |
+| SEC-02 | Server-side sessions; random 256-bit identifiers stored hashed; idle timeout 60 minutes; absolute lifetime 12 hours; identifier rotated at login and password change; all sessions ended on password reset | RNF-03, RF-20.2, [ADR-0005](adr/0005-authentication-sessions.md) |
+| SEC-03 | Cookies `HttpOnly`, `Secure`, `SameSite=Lax`, first-party (web app and API on one origin); CSRF token header on POST/PUT/PATCH/DELETE | RNF-03, [ADR-0009](adr/0009-deployment.md) |
 | SEC-04 | Login throttling: 5 failures per e-mail in 15 minutes block that e-mail for 15 minutes | RNF-03 |
 | SEC-05 | Generic messages for invalid login and password recovery | RF-01.4, RF-20.1 |
 | SEC-06 | Reset links single-use, expiring in 30 minutes, at most 3 requests per hour | RB-19 |
@@ -43,7 +43,7 @@ Security is designed in, not added later. Controls trace to RNF-03 (security), R
 | SEC-13 | Logs in JSON without personal data or amounts; e-mails never logged | RNF-04, RNF-07 |
 | SEC-14 | No tracking cookies or third-party analytics; Central Bank requests carry no personal data | RNF-04 |
 | SEC-15 | Dependencies pinned with lock files; automated vulnerability alerts and audits in CI | OWASP A06 |
-| SEC-16 | Daily database backups kept 7 days in deployment | RNF-08 |
+| SEC-16 | Daily `pg_dump` by a scheduled workflow, encrypted, kept 7 days; restore tested before the first public release; internal job endpoints protected by a bearer token from the environment | RNF-08, [ADR-0007](adr/0007-central-bank-data.md), [ADR-0009](adr/0009-deployment.md) |
 
 ### OWASP Top 10 coverage
 

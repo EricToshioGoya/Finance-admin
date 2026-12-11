@@ -1,6 +1,6 @@
 # ADR-0008: Balances and net worth computed on read
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-11
 
 ## Context

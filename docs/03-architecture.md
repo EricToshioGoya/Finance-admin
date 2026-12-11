@@ -47,10 +47,10 @@ flowchart LR
 
 | Container | Technology | Responsibility |
 |-----------|------------|----------------|
-| Web app | React, TypeScript, Vite, Tailwind, Recharts, TanStack Query, react-i18next | Screens, charts, translations, theme; no business rules |
-| API | Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2, Alembic | Business rules, persistence, scheduled jobs, external integrations |
+| Web app | React, TypeScript, Vite, Tailwind, Recharts, TanStack Query, react-i18next | Screens, charts, translations, theme; no business rules; built into static files served by the API from the same origin ([ADR-0009](adr/0009-deployment.md)) |
+| API | Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2, Alembic | Business rules, persistence, job endpoints, external integrations |
 | Database | PostgreSQL 16 | Records, sessions, exchange-rate cache |
-| Scheduler | APScheduler inside the API process, guarded by a PostgreSQL advisory lock | Pending-rate retries (RB-15), Focus refresh, expired-session cleanup |
+| Scheduler | Scheduled GitHub Actions workflow calling the token-protected `POST /api/internal/jobs/{job}`; PostgreSQL advisory lock per job ([ADR-0007](adr/0007-central-bank-data.md)) | Pending-rate retries (RB-15), Focus refresh, expired-session cleanup |
 
 ## 4. Backend modules
 
@@ -125,7 +125,7 @@ tests/e2e/                  # Playwright
 | Errors | RFC 9457 problem details with a stable `code` (e.g. `contribution.above_available`) and per-field `errors`; the frontend translates codes |
 | Confirmation flows | Operations that need confirmation (RF-09.3) return `409` with code and data; the client repeats with `confirm=true` |
 | Pagination | `?limit=&cursor=` on lists |
-| Authentication | Session cookie (`HttpOnly`, `Secure`, `SameSite=Lax`) plus `X-CSRF-Token` header on state-changing requests |
+| Authentication | Same-origin session cookie (`HttpOnly`, `Secure`, `SameSite=Lax`) plus `X-CSRF-Token` header on state-changing requests; internal job endpoints use a bearer token |
 | Client types | TypeScript types generated from the OpenAPI schema |
 
 ## 6. Critical flow: contribution above the available amount
