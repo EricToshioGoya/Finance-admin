@@ -20,5 +20,10 @@ const csrfMiddleware: Middleware = {
 };
 
 /** Typed client generated from the API's OpenAPI schema; same origin, cookies included. */
-export const api = createClient<paths>({ baseUrl: "", credentials: "same-origin" });
+export const api = createClient<paths>({
+  baseUrl: globalThis.location.origin, // same origin (ADR-0009)
+  credentials: "same-origin",
+  // Resolved on every call so tests can stub the global fetch.
+  fetch: (request) => globalThis.fetch(request),
+});
 api.use(csrfMiddleware);

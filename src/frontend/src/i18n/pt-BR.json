@@ -22,6 +22,62 @@
     "back": "Voltar ao início"
   },
   "errors": {
-    "generic": "Algo deu errado. Tente novamente."
+    "generic": "Algo deu errado. Tente novamente.",
+    "required": "Campo obrigatório.",
+    "identity": {
+      "email_invalid": "Informe um e-mail válido.",
+      "email_taken": "Este e-mail já está cadastrado.",
+      "invalid_credentials": "E-mail ou senha incorretos.",
+      "login_blocked": "Muitas tentativas. Tente novamente em 15 minutos.",
+      "not_authenticated": "Sua sessão terminou. Entre novamente.",
+      "reset_link_invalid": "Este link não é mais válido.",
+      "password_too_short": "Use no mínimo 12 caracteres.",
+      "password_too_long": "Use no máximo 128 caracteres.",
+      "password_equals_email": "A senha não pode ser o seu e-mail.",
+      "csrf_invalid": "Sua sessão expirou. Recarregue a página."
+    },
+    "request": {
+      "invalid": "Confira os campos destacados."
+    }
+  },
+  "auth": {
+    "email": "E-mail",
+    "password": "Senha",
+    "passwordHint": "No mínimo 12 caracteres.",
+    "baseCurrency": "Moeda base",
+    "currency": {
+      "BRL": "Real brasileiro (BRL)",
+      "USD": "Dólar americano (USD)",
+      "EUR": "Euro (EUR)"
+    },
+    "login": {
+      "title": "Entrar",
+      "submit": "Entrar",
+      "noAccount": "Ainda não tem conta?",
+      "signUpLink": "Criar conta",
+      "forgot": "Esqueceu a senha?"
+    },
+    "signUp": {
+      "title": "Crie sua conta",
+      "submit": "Criar conta",
+      "haveAccount": "Já tem conta?",
+      "loginLink": "Entrar"
+    },
+    "forgot": {
+      "title": "Redefinir senha",
+      "description": "Informe seu e-mail e enviaremos um link para você escolher uma nova senha.",
+      "submit": "Enviar link",
+      "sent": "Se este e-mail estiver cadastrado, enviamos um link. Ele expira em 30 minutos.",
+      "backToLogin": "Voltar para entrar"
+    },
+    "reset": {
+      "title": "Escolha uma nova senha",
+      "newPassword": "Nova senha",
+      "submit": "Salvar senha",
+      "invalidTitle": "Este link não é mais válido",
+      "invalidText": "Links de redefinição podem ser usados uma vez e expiram em 30 minutos.",
+      "requestNew": "Pedir um novo link"
+    },
+    "logout": "Sair"
   }
 }
