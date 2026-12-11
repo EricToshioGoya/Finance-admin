@@ -3,8 +3,10 @@
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import Column, Index, engine_from_config, pool
 
+import app.categories.infrastructure.models
+import app.identity.infrastructure.models  # noqa: F401  # register tables in the metadata
 from app.config import get_settings
 from app.shared.infrastructure.db import Base
 
@@ -16,11 +18,21 @@ config.set_main_option("sqlalchemy.url", str(get_settings().database_url))
 target_metadata = Base.metadata
 
 
+def include_object(
+    obj: object, name: str | None, type_: str, reflected: bool, compare_to: object
+) -> bool:
+    """Skip expression indexes (e.g. lower(trim(name))): autogenerate cannot compare them."""
+    if type_ == "index" and isinstance(obj, Index):
+        return all(isinstance(e, Column) for e in obj.expressions)
+    return True
+
+
 def run_migrations_offline() -> None:
     context.configure(
         url=config.get_main_option("sqlalchemy.url"),
         target_metadata=target_metadata,
         literal_binds=True,
+        include_object=include_object,
     )
     with context.begin_transaction():
         context.run_migrations()
@@ -33,7 +45,9 @@ def run_migrations_online() -> None:
         poolclass=pool.NullPool,
     )
     with connectable.connect() as connection:
-        context.configure(connection=connection, target_metadata=target_metadata)
+        context.configure(
+            connection=connection, target_metadata=target_metadata, include_object=include_object
+        )
         with context.begin_transaction():
             context.run_migrations()
 

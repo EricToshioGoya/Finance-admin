@@ -58,17 +58,28 @@ of the e-mail, not the e-mail itself.
 
 | Method | Path | Request | Response | Clauses |
 |--------|------|---------|----------|---------|
-| POST | `/api/v1/auth/sign-up` | `email`, `password`, `baseCurrency`, `language` | `201` user and workspace summary, session cookie; `409 identity.email_taken`; `422` field errors | RF-01.1, RF-01.2, RF-03.1, RF-17.5, RF-21.2 |
-| POST | `/api/v1/auth/login` | `email`, `password` | `200` user summary, new session cookie; `401 identity.invalid_credentials`; `429 identity.login_blocked` | RF-01.3, RF-01.4, RNF-03 |
-| POST | `/api/v1/auth/logout` | — | `204`, cookie cleared | RF-01.5 |
-| GET | `/api/v1/auth/me` | — | `200` user, workspace, `csrfToken`; `401` without a valid session | RNF-03 |
-| POST | `/api/v1/auth/password-reset` | `email` | `202` always, same body | RF-20.1, RB-19 |
-| POST | `/api/v1/auth/password-reset/confirm` | `token`, `newPassword` | `204`, new session cookie; `410 identity.reset_link_invalid` | RF-20.2, RF-20.3, RB-19 |
-| POST | `/api/internal/jobs/session-cleanup` | bearer token | `200` number of removed sessions | RNF-03 |
+| POST | `/api/v1/auth/sign-up` | `email`, `password`, `baseCurrency` (`BRL`/`USD`/`EUR`), `language` (`pt-BR`/`en-US`) | `201` session body, session cookie; `409 identity.email_taken`; `422` field errors | RF-01.1, RF-01.2, RF-03.1, RF-17.5, RF-21.2 |
+| POST | `/api/v1/auth/login` | `email`, `password` | `200` session body, new session cookie; `401 identity.invalid_credentials`; `429 identity.login_blocked` | RF-01.3, RF-01.4, RNF-03 |
+| POST | `/api/v1/auth/logout` | — (CSRF header) | `204`, cookie cleared; `401`; `403 identity.csrf_invalid` | RF-01.5 |
+| GET | `/api/v1/auth/me` | — | `200` session body; `401 identity.not_authenticated` | RNF-03 |
+| POST | `/api/v1/auth/password-reset` | `email` | `202 {"status": "accepted"}` always | RF-20.1, RB-19 |
+| POST | `/api/v1/auth/password-reset/confirm` | `token`, `newPassword` | `200` session body, new session cookie; `410 identity.reset_link_invalid`; `422` field errors on `newPassword` | RF-20.2, RF-20.3, RB-19 |
+| POST | `/api/internal/jobs/session-cleanup` | bearer token | `200 {"job", "removed"}`; `401`; `409 jobs.already_running` | RNF-03 |
 
-Cookie `session`: `HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/`. The CSRF token is returned by
-`sign-up`, `login` and `me` and sent back in `X-CSRF-Token` on POST/PUT/PATCH/DELETE (sign-up,
-login and reset are exempt because no session exists yet).
+**Session body:** `{"user": {"id", "email", "language"}, "workspace": {"id", "type", "baseCurrency",
+"openingCashBalance": {"amount", "currency"}, "openingDate"}, "csrfToken"}`.
+
+**Errors:** RFC 9457 with `code` and optional `errors` (field → code). Field codes:
+`identity.email_invalid`, `identity.password_too_short`, `identity.password_too_long`,
+`identity.password_equals_email`; schema violations use `request.invalid` with
+`validation.<type>` per field.
+
+**Reset link:** `<FA_PUBLIC_URL>/reset-password?token=<token>` — the web app reads the token and
+calls the confirm endpoint.
+
+Cookie `session`: `HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/`, 12 hours. The CSRF token is
+returned in the session body and sent back in `X-CSRF-Token` on POST/PUT/PATCH/DELETE of
+authenticated routes (sign-up, login and reset are exempt because no session exists yet).
 
 ## UI changes
 

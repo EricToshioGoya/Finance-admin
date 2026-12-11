@@ -94,3 +94,14 @@ jobs:
         run: npm run build
       - name: Dependency audit (npm audit)
         run: npm audit --audit-level=high
+
+  traceability:
+    name: Traceability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every clause of an implemented spec has a test
+        run: python scripts/traceability.py

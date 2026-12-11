@@ -94,6 +94,27 @@ tests/               Integration and end-to-end tests
 **Phase 4 — Implementation in slices**, starting with S1 (#36): spec, plan and tasks in
 `.specify/*/s1-auth-workspace.md`. Use cases remain pending (course material).
 
-## 7. Open items
+## 7. Commands
 
-- Exact commands to run, test and lint (added with slice S1).
+Run from the repository root unless stated otherwise. CI runs the same checks
+(`.github/workflows/ci.yml`).
+
+```bash
+docker compose up -d                       # PostgreSQL 16 and Mailpit (e-mails on :8025)
+
+# Backend (src/backend; details in src/backend/README.md)
+cd src/backend && cp .env.example .env && uv sync
+uv run alembic upgrade head                # apply migrations
+uv run uvicorn app.main:create_app --factory --reload
+uv run ruff format --check . && uv run ruff check .
+uv run mypy app tests migrations
+uv run lint-imports                        # architecture boundaries
+uv run alembic check                       # models and migrations in sync
+FA_DATABASE_URL=postgresql+psycopg://finance:finance@localhost:5432/finance_test \
+  uv run pytest --cov
+
+# Traceability (clause -> tests); gates specs with Status: Implemented
+python scripts/traceability.py
+```
+
+Frontend commands live in `src/frontend/README.md`.
