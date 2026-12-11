@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from "react-router";
+import { NavLink, Outlet, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useLogout } from "../features/auth/session";
 import { LanguageToggle } from "../shared/i18n/LanguageToggle";
@@ -13,7 +13,17 @@ export function AppShell() {
     <div className="min-h-dvh">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-          <span className="font-semibold tracking-tight">{t("app.name")}</span>
+          <div className="flex items-center gap-6">
+            <span className="font-semibold tracking-tight">{t("app.name")}</span>
+            <nav aria-label={t("nav.label")} className="flex gap-4 text-sm">
+              <NavLink to="/" end className={navClass}>
+                {t("nav.home")}
+              </NavLink>
+              <NavLink to="/categories" className={navClass}>
+                {t("nav.categories")}
+              </NavLink>
+            </nav>
+          </div>
           <div className="flex items-center gap-3">
             <LanguageToggle />
             <ThemeToggle />
@@ -33,4 +43,10 @@ export function AppShell() {
       </main>
     </div>
   );
+}
+
+function navClass({ isActive }: { isActive: boolean }) {
+  return `rounded-sm py-1 focus-visible:outline-2 focus-visible:outline-accent ${
+    isActive ? "font-medium text-text" : "text-muted hover:text-text"
+  }`;
 }

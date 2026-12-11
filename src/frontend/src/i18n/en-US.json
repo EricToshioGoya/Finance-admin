@@ -38,7 +38,18 @@
     },
     "request": {
       "invalid": "Check the highlighted fields."
-    }
+    },
+    "categories": {
+      "name_invalid": "Use 1 to 40 characters.",
+      "name_taken": "A category with this name already exists here.",
+      "not_found": "This category no longer exists.",
+      "in_use": "This category has records.",
+      "order_mismatch": "The list changed. Reload and try again.",
+      "kind_mismatch": "Choose a category of the same kind.",
+      "same_category": "Choose a different category.",
+      "archived": "Choose an active category."
+    },
+    "network": "Could not reach the server. Check your connection."
   },
   "auth": {
     "email": "E-mail",
@@ -79,5 +90,87 @@
       "requestNew": "Request a new link"
     },
     "logout": "Log out"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "categories": "Categories"
+  },
+  "categories": {
+    "title": "Categories",
+    "new": "New category",
+    "newIn": "New category — {{kind}}",
+    "editTitle": "Edit category",
+    "name": "Name",
+    "icon": "Icon",
+    "color": "Color",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "kinds": {
+      "income_source": "Income sources",
+      "expense_category": "Expenses",
+      "investment_type": "Investments",
+      "liability_type": "Liabilities"
+    },
+    "empty": "No active categories here yet.",
+    "archived": "Archived",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "edit": "Edit {{name}}",
+    "archive": "Archive {{name}}",
+    "unarchive": "Restore {{name}}",
+    "delete_named": "Delete {{name}}",
+    "delete": "Delete",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteText": "This cannot be undone.",
+    "inUseTitle": "“{{name}}” has records",
+    "inUseText": "A category with records cannot be deleted. Archive it to hide it from new records, or move its records to another category.",
+    "archiveInstead": "Archive instead",
+    "moveTo": "Move records to",
+    "moveButton": "Move records",
+    "moved_one": "{{count}} record moved.",
+    "moved_other": "{{count}} records moved.",
+    "noTargets": "There is no other active category of this kind to move the records to.",
+    "icons": {
+      "wallet": "Wallet",
+      "briefcase": "Briefcase",
+      "home": "Home",
+      "building": "Building",
+      "utensils": "Food",
+      "shopping-cart": "Shopping",
+      "car": "Car",
+      "bus": "Bus",
+      "plane": "Travel",
+      "heart-pulse": "Health",
+      "graduation-cap": "Education",
+      "gamepad": "Games",
+      "gift": "Gift",
+      "receipt": "Receipt",
+      "landmark": "Government",
+      "percent": "Percent",
+      "credit-card": "Card",
+      "coins": "Coins",
+      "piggy-bank": "Savings",
+      "trending-up": "Growth",
+      "chart-pie": "Funds",
+      "bitcoin": "Crypto",
+      "tag": "Tag",
+      "more-horizontal": "Other"
+    },
+    "colors": {
+      "slate": "Gray",
+      "red": "Red",
+      "orange": "Orange",
+      "amber": "Amber",
+      "green": "Green",
+      "teal": "Teal",
+      "cyan": "Cyan",
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "pink": "Pink",
+      "brown": "Brown"
+    }
   }
 }

@@ -38,7 +38,18 @@
     },
     "request": {
       "invalid": "Confira os campos destacados."
-    }
+    },
+    "categories": {
+      "name_invalid": "Use de 1 a 40 caracteres.",
+      "name_taken": "Já existe uma categoria com este nome aqui.",
+      "not_found": "Esta categoria não existe mais.",
+      "in_use": "Esta categoria tem lançamentos.",
+      "order_mismatch": "A lista mudou. Recarregue e tente de novo.",
+      "kind_mismatch": "Escolha uma categoria do mesmo tipo.",
+      "same_category": "Escolha outra categoria.",
+      "archived": "Escolha uma categoria ativa."
+    },
+    "network": "Não foi possível falar com o servidor. Verifique sua conexão."
   },
   "auth": {
     "email": "E-mail",
@@ -79,5 +90,87 @@
       "requestNew": "Pedir um novo link"
     },
     "logout": "Sair"
+  },
+  "nav": {
+    "label": "Principal",
+    "home": "Início",
+    "categories": "Categorias"
+  },
+  "categories": {
+    "title": "Categorias",
+    "new": "Nova categoria",
+    "newIn": "Nova categoria — {{kind}}",
+    "editTitle": "Editar categoria",
+    "name": "Nome",
+    "icon": "Ícone",
+    "color": "Cor",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "kinds": {
+      "income_source": "Fontes de renda",
+      "expense_category": "Gastos",
+      "investment_type": "Investimentos",
+      "liability_type": "Dívidas"
+    },
+    "empty": "Ainda não há categorias ativas aqui.",
+    "archived": "Arquivadas",
+    "moveUp": "Mover {{name}} para cima",
+    "moveDown": "Mover {{name}} para baixo",
+    "edit": "Editar {{name}}",
+    "archive": "Arquivar {{name}}",
+    "unarchive": "Restaurar {{name}}",
+    "delete_named": "Excluir {{name}}",
+    "delete": "Excluir",
+    "deleteTitle": "Excluir “{{name}}”?",
+    "deleteText": "Esta ação não pode ser desfeita.",
+    "inUseTitle": "“{{name}}” tem lançamentos",
+    "inUseText": "Uma categoria com lançamentos não pode ser excluída. Arquive-a para escondê-la dos novos lançamentos ou mova os lançamentos para outra categoria.",
+    "archiveInstead": "Arquivar em vez disso",
+    "moveTo": "Mover lançamentos para",
+    "moveButton": "Mover lançamentos",
+    "moved_one": "{{count}} lançamento movido.",
+    "moved_other": "{{count}} lançamentos movidos.",
+    "noTargets": "Não há outra categoria ativa deste tipo para receber os lançamentos.",
+    "icons": {
+      "wallet": "Carteira",
+      "briefcase": "Trabalho",
+      "home": "Casa",
+      "building": "Prédio",
+      "utensils": "Alimentação",
+      "shopping-cart": "Compras",
+      "car": "Carro",
+      "bus": "Ônibus",
+      "plane": "Viagem",
+      "heart-pulse": "Saúde",
+      "graduation-cap": "Educação",
+      "gamepad": "Jogos",
+      "gift": "Presente",
+      "receipt": "Recibo",
+      "landmark": "Governo",
+      "percent": "Porcentagem",
+      "credit-card": "Cartão",
+      "coins": "Moedas",
+      "piggy-bank": "Poupança",
+      "trending-up": "Crescimento",
+      "chart-pie": "Fundos",
+      "bitcoin": "Cripto",
+      "tag": "Etiqueta",
+      "more-horizontal": "Outros"
+    },
+    "colors": {
+      "slate": "Cinza",
+      "red": "Vermelho",
+      "orange": "Laranja",
+      "amber": "Âmbar",
+      "green": "Verde",
+      "teal": "Verde-azulado",
+      "cyan": "Ciano",
+      "blue": "Azul",
+      "indigo": "Anil",
+      "violet": "Violeta",
+      "pink": "Rosa",
+      "brown": "Marrom"
+    }
   }
 }
