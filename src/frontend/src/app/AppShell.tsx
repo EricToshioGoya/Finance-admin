@@ -1,11 +1,14 @@
-import { Outlet } from "react-router";
+import { Outlet, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
+import { useLogout } from "../features/auth/session";
 import { LanguageToggle } from "../shared/i18n/LanguageToggle";
 import { ThemeToggle } from "../shared/theme/ThemeToggle";
 
-/** Minimal shell: brand, language flags and theme toggle (RNF-05: little per screen). */
+/** Authenticated shell: brand, language flags, theme toggle and logout (RNF-05: little per screen). */
 export function AppShell() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const logout = useLogout();
   return (
     <div className="min-h-dvh">
       <header className="border-b border-border bg-surface">
@@ -14,6 +17,14 @@ export function AppShell() {
           <div className="flex items-center gap-3">
             <LanguageToggle />
             <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => { logout.mutate(undefined, { onSettled: () => void navigate("/login", { replace: true }) }); }}
+              disabled={logout.isPending}
+              className="rounded-md px-2 py-1 text-sm text-muted hover:text-text focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              {t("auth.logout")}
+            </button>
           </div>
         </div>
       </header>
