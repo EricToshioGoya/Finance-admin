@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens (RNF-05: WCAG 2.1 AA contrast in both themes). */
+:root {
+  --app-bg: #f7f8f7;
+  --app-surface: #ffffff;
+  --app-text: #1c2421;
+  --app-muted: #5f6b66;
+  --app-border: #e2e6e4;
+  --app-accent: #1f6f5c;
+  --app-on-accent: #ffffff;
+}
+
+[data-theme="dark"] {
+  --app-bg: #111614;
+  --app-surface: #18201d;
+  --app-text: #e7ecea;
+  --app-muted: #9aa7a2;
+  --app-border: #2a3430;
+  --app-accent: #5cc2a3;
+  --app-on-accent: #0b1210;
+}
+
+@theme inline {
+  --color-bg: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-text: var(--app-text);
+  --color-muted: var(--app-muted);
+  --color-border: var(--app-border);
+  --color-accent: var(--app-accent);
+  --color-on-accent: var(--app-on-accent);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
