@@ -28,6 +28,7 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RF-01.3 | WHEN a user submits correct credentials, the system SHALL start an authenticated session. |
 | RF-01.4 | IF the credentials are invalid, THEN the system SHALL deny access with a message that does not reveal whether the e-mail exists. |
 | RF-01.5 | WHEN a user logs out, the system SHALL end the session. |
+| RF-01.6 | WHEN a sign-up succeeds, the system SHALL start an authenticated session for the new user. |
 
 ### RF-02 — Category management
 
