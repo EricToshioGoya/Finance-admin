@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, setCsrfToken } from "../../shared/api/client";
-import { ProblemError, toProblem } from "../../shared/api/problem";
+import { fail, guarded } from "../../shared/api/call";
+import type { ProblemError } from "../../shared/api/problem";
 import type { components } from "../../shared/api/schema";
 
 export type Session = components["schemas"]["SessionOut"];
@@ -15,22 +16,6 @@ declare module "@tanstack/react-query" {
   interface Register {
     defaultError: ProblemError;
   }
-}
-
-function fail(error: unknown, response: Response): never {
-  throw new ProblemError(toProblem(error, response.status));
-}
-
-/** Network failures and unexpected exceptions also surface as a ProblemError (generic message). */
-function guarded<TInput, TOutput>(call: (input: TInput) => Promise<TOutput>) {
-  return async (input: TInput): Promise<TOutput> => {
-    try {
-      return await call(input);
-    } catch (error) {
-      if (error instanceof ProblemError) throw error;
-      throw new ProblemError({ status: 0, code: "network", errors: {} });
-    }
-  };
 }
 
 /** Current session from `GET /auth/me`; `null` when there is none (401). */

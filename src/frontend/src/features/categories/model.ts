@@ -1,30 +1,29 @@
-// Contract of `.specify/plans/s2-categories.md` (Appendix B of docs/02-requirements.md).
-// TODO(#84): replace these types with the generated OpenAPI types when the API is merged.
+import type { components } from "../../shared/api/schema";
 
-export const CATEGORY_KINDS = ["income_source", "expense_category", "investment_type", "liability_type"] as const;
-export type CategoryKind = (typeof CATEGORY_KINDS)[number];
+type Schemas = components["schemas"];
+export type Category = Schemas["CategoryOut"];
+export type CategoryKind = Schemas["CategoryKind"];
+export type CategoryIcon = Schemas["CategoryIcon"];
+export type CategoryColor = Schemas["CategoryColor"];
 
+// Display order of the tokens (Appendix B). `satisfies` plus the exhaustiveness checks below make
+// `tsc` fail if the API adds or removes a token.
+export const CATEGORY_KINDS = ["income_source", "expense_category", "investment_type", "liability_type"] as const satisfies readonly CategoryKind[];
 export const CATEGORY_ICONS = [
   "wallet", "briefcase", "home", "building", "utensils", "shopping-cart", "car", "bus",
   "plane", "heart-pulse", "graduation-cap", "gamepad", "gift", "receipt", "landmark", "percent",
   "credit-card", "coins", "piggy-bank", "trending-up", "chart-pie", "bitcoin", "tag", "more-horizontal",
-] as const;
-export type CategoryIcon = (typeof CATEGORY_ICONS)[number];
-
+] as const satisfies readonly CategoryIcon[];
 export const CATEGORY_COLORS = [
   "slate", "red", "orange", "amber", "green", "teal", "cyan", "blue", "indigo", "violet", "pink", "brown",
-] as const;
-export type CategoryColor = (typeof CATEGORY_COLORS)[number];
+] as const satisfies readonly CategoryColor[];
 
-export type Category = {
-  id: string;
-  kind: CategoryKind;
-  name: string;
-  position: number;
-  archived: boolean;
-  icon: CategoryIcon;
-  color: CategoryColor;
-};
+type Exhaustive<All, Listed> = [All] extends [Listed] ? true : never;
+export const TOKENS_MATCH_API: [
+  Exhaustive<CategoryKind, (typeof CATEGORY_KINDS)[number]>,
+  Exhaustive<CategoryIcon, (typeof CATEGORY_ICONS)[number]>,
+  Exhaustive<CategoryColor, (typeof CATEGORY_COLORS)[number]>,
+] = [true, true, true];
 
 export const DEFAULT_ICON: CategoryIcon = "tag";
 export const DEFAULT_COLOR: CategoryColor = "slate";
