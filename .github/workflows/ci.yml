@@ -59,3 +59,14 @@ jobs:
         run: uv run coverage report --include='app/*/domain/*' --fail-under=80
       - name: Dependency audit (pip-audit)
         run: uv export --frozen --no-dev --no-hashes -o /tmp/requirements.txt && uv run pip-audit --strict -r /tmp/requirements.txt
+
+  traceability:
+    name: Traceability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every clause of an implemented spec has a test
+        run: python scripts/traceability.py
