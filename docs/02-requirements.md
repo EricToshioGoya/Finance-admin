@@ -40,7 +40,7 @@ Domain terms are defined in the [glossary](02-domain-model.md#glossary).
 | RF-02.4 | WHEN the user unarchives a category, the system SHALL offer it again for new records. |
 | RF-02.5 | WHEN the user lists categories, the system SHALL group them by kind, in the order defined by the user, and indicate the archived ones. |
 | RF-02.6 | WHEN the user reorders the categories of a kind, the system SHALL keep that order in lists, forms and chart legends. |
-| RF-02.7 | WHEN the user chooses an icon and a color for a category from the predefined accessible palette, the system SHALL use them wherever the category appears. |
+| RF-02.7 | WHEN the user chooses an icon and a color for a category from the predefined accessible [palette](#appendix-b--category-palette), the system SHALL use them wherever the category appears. |
 
 ### RF-03 — Default categories
 
@@ -305,6 +305,26 @@ Created at workspace creation in the user's language (RF-03).
 | Expense category | Income tax / Imposto de renda · Housing / Moradia · Food / Alimentação · Transportation / Transporte · Health / Saúde · Education / Educação · Leisure / Lazer · Interest / Juros · Other expenses / Outras despesas |
 | Investment type | Fixed income (CDB) / Renda fixa (CDB) · Treasury bonds / Tesouro Direto · Stocks / Ações · REITs / FIIs · Funds / Fundos · Crypto / Cripto · Other investments / Outros investimentos |
 | Liability type | Mortgage / Financiamento imobiliário · Vehicle financing / Financiamento de veículo · Personal loan / Empréstimo pessoal · Other liabilities / Outras dívidas |
+
+## Appendix B — Category palette
+
+Predefined accessible palette of RF-02.7. The backend stores the token; the frontend maps it to
+the icon and to a color that meets WCAG 2.1 AA in both themes (RNF-05).
+
+| Item | Tokens |
+|------|--------|
+| Colors (12) | `slate` · `red` · `orange` · `amber` · `green` · `teal` · `cyan` · `blue` · `indigo` · `violet` · `pink` · `brown` |
+| Icons (24) | `wallet` · `briefcase` · `home` · `building` · `utensils` · `shopping-cart` · `car` · `bus` · `plane` · `heart-pulse` · `graduation-cap` · `gamepad` · `gift` · `receipt` · `landmark` · `percent` · `credit-card` · `coins` · `piggy-bank` · `trending-up` · `chart-pie` · `bitcoin` · `tag` · `more-horizontal` |
+
+A category created without a choice uses `tag` and `slate`. Default categories (Appendix A) are
+created with this appearance:
+
+| Kind | Default category: icon, color |
+|------|-------------------------------|
+| Income source | Salary: `wallet`, `green` · Rental income: `home`, `teal` · Dividends: `coins`, `cyan` · Other income: `more-horizontal`, `slate` |
+| Expense category | Income tax: `landmark`, `red` · Housing: `home`, `orange` · Food: `utensils`, `amber` · Transportation: `car`, `blue` · Health: `heart-pulse`, `pink` · Education: `graduation-cap`, `indigo` · Leisure: `gamepad`, `violet` · Interest: `percent`, `brown` · Other expenses: `more-horizontal`, `slate` |
+| Investment type | Fixed income (CDB): `piggy-bank`, `green` · Treasury bonds: `landmark`, `blue` · Stocks: `trending-up`, `indigo` · REITs: `building`, `teal` · Funds: `chart-pie`, `violet` · Crypto: `bitcoin`, `amber` · Other investments: `more-horizontal`, `slate` |
+| Liability type | Mortgage: `home`, `red` · Vehicle financing: `car`, `orange` · Personal loan: `credit-card`, `pink` · Other liabilities: `more-horizontal`, `slate` |
 
 ## Pending
 
