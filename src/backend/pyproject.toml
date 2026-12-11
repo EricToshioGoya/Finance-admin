@@ -46,6 +46,9 @@ testpaths = ["tests"]
 addopts = "-ra --strict-markers"
 markers = ["integration: needs PostgreSQL (DATABASE_URL)"]
 
+[tool.coverage.report]
+exclude_also = ["class .*\\(Protocol\\):", "^\\s*\\.\\.\\.$"]
+
 [tool.coverage.run]
 source = ["app"]
 branch = true
@@ -64,6 +67,6 @@ allow_indirect_imports = true
 [[tool.importlinter.contracts]]
 name = "Layers inside each module"
 type = "layers"
-containers = ["app.shared"]
-layers = ["api", "(application)", "infrastructure", "domain"]
+containers = ["app.shared", "app.identity", "app.categories"]
+layers = ["(api)", "(application)", "(infrastructure)", "domain"]
 exhaustive = false
