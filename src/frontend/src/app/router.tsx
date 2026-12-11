@@ -6,6 +6,7 @@ import { PublicOnly, RequireSession } from "../features/auth/guards";
 import { LoginPage } from "../features/auth/LoginPage";
 import { ResetPasswordPage } from "../features/auth/ResetPasswordPage";
 import { SignUpPage } from "../features/auth/SignUpPage";
+import { CategoriesPage } from "../features/categories/CategoriesPage";
 import { HomePage } from "../pages/HomePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 
@@ -32,6 +33,7 @@ export const routes = [
         element: <AppShell />,
         children: [
           { index: true, element: <HomePage /> },
+          { path: "categories", element: <CategoriesPage /> },
           { path: "*", element: <NotFoundPage /> },
         ],
       },
