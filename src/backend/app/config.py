@@ -21,6 +21,11 @@ class Settings(BaseSettings):
     smtp_host: str = "localhost"
     smtp_port: int = 1025
     smtp_sender: str = "no-reply@finance-admin.local"
+    smtp_starttls: bool = False
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    # Public address of the web app, used in password reset links.
+    public_url: str = "http://localhost:5173"
 
     @property
     def is_production(self) -> bool:

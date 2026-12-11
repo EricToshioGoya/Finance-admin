@@ -3,9 +3,15 @@
 from fastapi import FastAPI
 
 from app.config import Settings, get_settings
+from app.identity.api.router import router as identity_router
+from app.identity.application.service import IdentityConfig
+from app.identity.infrastructure.mailer import SmtpMailer
+from app.identity.infrastructure.security import Argon2PasswordHasher, SecretsTokenGenerator
+from app.jobs.router import router as jobs_router
 from app.shared.api.frontend import mount_frontend
 from app.shared.api.problems import register_problem_handlers
 from app.shared.api.security_headers import add_security_headers
+from app.shared.domain.clock import SystemClock
 from app.shared.infrastructure.db import make_engine, make_session_factory
 
 
@@ -21,10 +27,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     engine = make_engine(str(settings.database_url))
     app.state.settings = settings
     app.state.session_factory = make_session_factory(engine)
+    app.state.identity_config = IdentityConfig(
+        hasher=Argon2PasswordHasher(),
+        tokens=SecretsTokenGenerator(),
+        mailer=SmtpMailer(
+            settings.smtp_host,
+            settings.smtp_port,
+            settings.smtp_sender,
+            starttls=settings.smtp_starttls,
+            username=settings.smtp_username,
+            password=settings.smtp_password.get_secret_value() if settings.smtp_password else None,
+        ),
+        clock=SystemClock(),
+        public_url=settings.public_url.rstrip("/"),
+    )
 
     register_problem_handlers(app)
     add_security_headers(app, hsts=settings.is_production)
-    # Module routers are included here by later tasks (e.g. identity in #59).
+    app.include_router(identity_router)
+    app.include_router(jobs_router)
     if settings.frontend_dist is not None:
         mount_frontend(app, settings.frontend_dist)  # must stay last: catch-all route
     return app
