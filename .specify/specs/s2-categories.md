@@ -1,7 +1,7 @@
 # Spec: S2 — Categories
 
 - **ID prefix:** clause IDs of the catalog (`docs/02-requirements.md`)
-- **Status:** Approved
+- **Status:** Implemented
 - **Related issues:** #37 (slice), #82 – #86 (tasks)
 
 ## Context

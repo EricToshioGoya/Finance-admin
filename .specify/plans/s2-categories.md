@@ -1,7 +1,7 @@
 # Plan: S2 — Categories
 
 - **Spec:** `.specify/specs/s2-categories.md`
-- **Status:** Approved
+- **Status:** Implemented
 
 ## Approach
 
