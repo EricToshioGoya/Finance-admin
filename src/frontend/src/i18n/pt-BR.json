@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Finance Admin",
-    "tagline": "Renda, gastos e investimentos em um só lugar."
+    "tagline": "Renda, gastos e investimentos em um só lugar.",
+    "headerTagline": "Gestão de finanças pessoais"
   },
   "language": {
     "label": "Idioma",
@@ -11,11 +12,23 @@
   "theme": {
     "label": "Tema",
     "toLight": "Mudar para o tema claro",
-    "toDark": "Mudar para o tema escuro"
+    "toDark": "Mudar para o tema escuro",
+    "dark": "Tema escuro",
+    "light": "Tema claro"
   },
   "home": {
     "title": "Bem-vindo",
-    "subtitle": "Seu espaço financeiro aparecerá aqui."
+    "subtitle": "Escolha por onde começar.",
+    "shortcuts": {
+      "entries": {
+        "title": "Lançamentos",
+        "text": "Registre receitas e despesas e acompanhe os totais do período."
+      },
+      "categories": {
+        "title": "Categorias",
+        "text": "Organize fontes de renda, despesas, investimentos e passivos."
+      }
+    }
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -179,7 +192,8 @@
       "violet": "Violeta",
       "pink": "Rosa",
       "brown": "Marrom"
-    }
+    },
+    "subtitle": "Suas categorias, na ordem em que aparecem nos formulários."
   },
   "entries": {
     "title": "Lançamentos",
@@ -200,7 +214,6 @@
     "allCategories": "Todas as categorias",
     "from": "De",
     "to": "Até",
-    "total": "Total no período:",
     "empty": "Nenhum lançamento neste período.",
     "scheduled": "Agendado",
     "archivedCategory": "{{name}} (arquivada)",
@@ -211,6 +224,11 @@
     "delete_named": "Excluir {{name}}",
     "deleteTitle": "Excluir este lançamento?",
     "deleteText": "Esta ação não pode ser desfeita.",
-    "loadMore": "Carregar mais"
+    "loadMore": "Carregar mais",
+    "subtitle": "Receitas e despesas do período selecionado, das mais recentes para as mais antigas.",
+    "totalOf": {
+      "income": "Total de receitas ({{currency}})",
+      "expense": "Total de despesas ({{currency}})"
+    }
   }
 }

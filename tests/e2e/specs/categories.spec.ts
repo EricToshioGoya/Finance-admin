@@ -17,7 +17,7 @@ const rowNames = (page: Page) => page.getByRole("tabpanel").getByRole("listitem"
 // Testing strategy flow 1, completed by S2: sign-up creates the default categories (RF-03.1).
 test("rf_03_1 sign-up creates the default categories of every kind", async ({ page }) => {
   await signUp(page);
-  await page.getByRole("link", { name: "Categories" }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Categories" }).click();
   await expect(page.getByRole("heading", { name: "Categories" })).toBeVisible();
 
   await expect.poll(() => rowNames(page)).toEqual([

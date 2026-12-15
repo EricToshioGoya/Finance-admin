@@ -4,6 +4,7 @@ import { errorText, type ProblemError } from "../../shared/api/problem";
 import { Alert, Button } from "../../shared/ui/Button";
 import { SecondaryButton } from "../../shared/ui/Dialog";
 import { Field } from "../../shared/ui/Field";
+import { CONTROL } from "../../shared/ui/form";
 import type { Category } from "../categories/model";
 import { amountForInput, parseAmount } from "./amount";
 import { CURRENCIES, type Currency } from "./model";
@@ -24,8 +25,7 @@ type Props = {
   onCancel: () => void;
 };
 
-const SELECT =
-  "w-full rounded-md border border-border bg-surface px-3 py-2 outline-none focus-visible:ring-2 focus-visible:ring-accent";
+const SELECT = `${CONTROL} w-full`;
 
 /** Amount, currency, date, category and description of an entry (RF-05.1, RF-06.1). */
 export function EntryForm({ initial, categories, error, pending, onSubmit, onCancel }: Props) {

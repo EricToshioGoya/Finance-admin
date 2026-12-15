@@ -1,42 +1,66 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Design tokens (RNF-05: WCAG 2.1 AA contrast in both themes). */
+/*
+ * Design tokens (docs/03-ui-guidelines.md; RNF-05: WCAG 2.1 AA contrast in both themes).
+ * text and muted keep at least 4.5:1 on bg and surface; accent keeps 4.5:1 with on-accent
+ * and on surface.
+ */
 :root {
-  --app-bg: #f7f8f7;
+  --app-bg: #f3f5fa;
   --app-surface: #ffffff;
-  --app-text: #1c2421;
-  --app-muted: #5f6b66;
-  --app-border: #e2e6e4;
-  --app-accent: #1f6f5c;
+  --app-subtle: #eef1f7;
+  --app-text: #0f172a;
+  --app-muted: #545e72;
+  --app-border: #e3e7ef;
+  --app-accent: #4f46e5;
   --app-on-accent: #ffffff;
+  --app-success: #15803d;
+  --app-danger: #b91c1c;
+  --app-ink: #0f172a;
+  --app-on-ink: #ffffff;
+  --app-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px rgb(15 23 42 / 0.05);
 }
 
 [data-theme="dark"] {
-  --app-bg: #111614;
-  --app-surface: #18201d;
-  --app-text: #e7ecea;
-  --app-muted: #9aa7a2;
-  --app-border: #2a3430;
-  --app-accent: #5cc2a3;
-  --app-on-accent: #0b1210;
+  --app-bg: #0b1020;
+  --app-surface: #131a2c;
+  --app-subtle: #1b2338;
+  --app-text: #e7eaf3;
+  --app-muted: #a0a9bd;
+  --app-border: #242d45;
+  --app-accent: #8b93f8;
+  --app-on-accent: #0b1020;
+  --app-success: #4ade80;
+  --app-danger: #f87171;
+  --app-ink: #e7eaf3;
+  --app-on-ink: #0b1020;
+  --app-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.25);
 }
 
 @theme inline {
   --color-bg: var(--app-bg);
   --color-surface: var(--app-surface);
+  --color-subtle: var(--app-subtle);
   --color-text: var(--app-text);
   --color-muted: var(--app-muted);
   --color-border: var(--app-border);
   --color-accent: var(--app-accent);
   --color-on-accent: var(--app-on-accent);
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-success: var(--app-success);
+  --color-danger: var(--app-danger);
+  --color-ink: var(--app-ink);
+  --color-on-ink: var(--app-on-ink);
+  --shadow-card: var(--app-shadow);
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
   background: var(--app-bg);
   color: var(--app-text);
   font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
 }

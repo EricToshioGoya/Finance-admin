@@ -57,7 +57,7 @@ export function DeleteCategoryDialog({ category, targets, onClose }: Props) {
                 id="move-target"
                 value={targetId}
                 onChange={(e) => { setTargetId(e.target.value); }}
-                className="w-full rounded-md border border-border bg-surface px-3 py-2 focus-visible:ring-2 focus-visible:ring-accent"
+                className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30"
               >
                 {targets.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -90,7 +90,7 @@ export function DeleteCategoryDialog({ category, targets, onClose }: Props) {
             type="button"
             disabled={remove.isPending}
             onClick={() => { remove.mutate(category.id, { onSuccess: onClose }); }}
-            className="flex-1 rounded-md bg-red-700 px-4 py-2 font-medium text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-60"
+            className="flex-1 rounded-lg bg-red-700 px-4 py-2 font-medium text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-60"
           >
             {t("categories.delete")}
           </button>

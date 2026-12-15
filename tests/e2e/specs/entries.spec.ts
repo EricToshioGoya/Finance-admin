@@ -24,7 +24,7 @@ const list = (page: Page) => page.getByRole("tabpanel").getByRole("listitem");
 // Testing strategy flow 2 (S3): register, edit and delete entries against the real API.
 test("rf_06_1 rf_06_2 rf_06_3 rf_06_5 rf_05_1 rf_05_6 manage entries against the real API", async ({ page }) => {
   await signUp(page);
-  await page.getByRole("link", { name: "Entries" }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Entries" }).click();
   await expect(page.getByRole("heading", { name: "Entries" })).toBeVisible();
   await expect(page.getByText("No entries in this period.")).toBeVisible();
 

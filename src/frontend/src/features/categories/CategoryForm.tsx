@@ -56,7 +56,7 @@ export function CategoryForm({ initial, error, pending, onSubmit, onCancel }: Pr
                 aria-label={t(`categories.icons.${token}`)}
                 title={t(`categories.icons.${token}`)}
                 onClick={() => { setIcon(token); }}
-                className={`flex h-9 items-center justify-center rounded-md border focus-visible:outline-2 focus-visible:outline-accent ${
+                className={`flex h-9 items-center justify-center rounded-lg border focus-visible:outline-2 focus-visible:outline-accent ${
                   selected ? `${COLORS[color]} border-text` : "border-transparent text-muted hover:border-border"
                 }`}
               >

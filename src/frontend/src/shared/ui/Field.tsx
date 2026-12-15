@@ -1,4 +1,5 @@
 import { useId, type InputHTMLAttributes } from "react";
+import { CONTROL } from "./form";
 
 type Props = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
@@ -19,9 +20,7 @@ export function Field({ label, error, hint, ...input }: Props) {
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`w-full rounded-md border bg-surface px-3 py-2 outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-          error ? "border-red-600 dark:border-red-400" : "border-border"
-        }`}
+        className={`w-full ${error ? CONTROL.replace("border-border", "border-red-600 dark:border-red-400") : CONTROL}`}
         {...input}
       />
       {error ? (

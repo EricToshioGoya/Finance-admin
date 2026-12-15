@@ -14,5 +14,6 @@ ADRs are immutable once accepted; a new ADR supersedes an old one.
 | [0007](0007-central-bank-data.md) | Central Bank data through ports, cache and retries | Accepted |
 | [0008](0008-derived-values-on-read.md) | Balances and net worth computed on read | Accepted |
 | [0009](0009-deployment.md) | Deployment on free-tier managed services | Accepted |
+| [0010](0010-visual-language.md) | Card-based visual language | Accepted |
 
 Template: [0000-template.md](0000-template.md).
