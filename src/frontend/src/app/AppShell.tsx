@@ -24,6 +24,9 @@ export function AppShell() {
               <NavLink to="/" end className={navClass}>
                 {t("nav.home")}
               </NavLink>
+              <NavLink to="/entries" className={navClass}>
+                {t("nav.entries")}
+              </NavLink>
               <NavLink to="/categories" className={navClass}>
                 {t("nav.categories")}
               </NavLink>

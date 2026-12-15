@@ -49,7 +49,14 @@
       "same_category": "Choose a different category.",
       "archived": "Choose an active category."
     },
-    "network": "Could not reach the server. Check your connection."
+    "network": "Could not reach the server. Check your connection.",
+    "entries": {
+      "not_found": "This entry no longer exists.",
+      "amount_invalid": "Enter an amount greater than zero with at most 2 decimal places.",
+      "description_invalid": "Use at most 200 characters.",
+      "period_invalid": "Choose a period of up to 24 months.",
+      "cursor_invalid": "The list changed. Reload and try again."
+    }
   },
   "auth": {
     "email": "E-mail",
@@ -94,6 +101,7 @@
   "nav": {
     "label": "Main",
     "home": "Home",
+    "entries": "Entries",
     "categories": "Categories"
   },
   "categories": {
@@ -172,5 +180,37 @@
       "pink": "Pink",
       "brown": "Brown"
     }
+  },
+  "entries": {
+    "title": "Entries",
+    "kinds": {
+      "income": "Income",
+      "expense": "Expenses"
+    },
+    "new": {
+      "income": "New income",
+      "expense": "New expense"
+    },
+    "editTitle": "Edit entry",
+    "amount": "Amount",
+    "currency": "Currency",
+    "date": "Date",
+    "category": "Category",
+    "description": "Description",
+    "allCategories": "All categories",
+    "from": "From",
+    "to": "To",
+    "total": "Total in the period:",
+    "empty": "No entries in this period.",
+    "scheduled": "Scheduled",
+    "archivedCategory": "{{name}} (archived)",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit {{name}}",
+    "delete_named": "Delete {{name}}",
+    "deleteTitle": "Delete this entry?",
+    "deleteText": "This action cannot be undone.",
+    "loadMore": "Load more"
   }
 }
