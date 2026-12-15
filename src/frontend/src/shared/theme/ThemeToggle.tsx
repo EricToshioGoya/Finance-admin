@@ -1,11 +1,13 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { applyTheme, initialTheme, saveTheme, type Theme } from "./theme";
+import { setTheme, useTheme, type Theme } from "./theme";
 
-/** RF-19.1: switch between light and dark themes immediately. */
-export function ThemeToggle() {
+/**
+ * RF-19.1, RF-19.2: switch between light and dark themes immediately; `onChange` lets a
+ * signed-in screen save the choice as the user's preference.
+ */
+export function ThemeToggle({ onChange }: { onChange?: (theme: Theme) => void }) {
   const { t } = useTranslation();
-  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const theme = useTheme();
   const next: Theme = theme === "dark" ? "light" : "dark";
   const label = next === "dark" ? t("theme.toDark") : t("theme.toLight");
 
@@ -15,9 +17,8 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       onClick={() => {
-        applyTheme(next);
-        saveTheme(next);
         setTheme(next);
+        onChange?.(next);
       }}
       className="rounded-md p-1.5 text-muted hover:text-text focus-visible:outline-2 focus-visible:outline-accent"
     >

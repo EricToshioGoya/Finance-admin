@@ -41,6 +41,7 @@ from app.identity.infrastructure.repositories import (
 from app.shared.domain.clock import Clock
 from app.shared.domain.language import Language
 from app.shared.domain.money import Currency
+from app.shared.domain.theme import Theme
 
 logger = logging.getLogger(__name__)
 
@@ -148,6 +149,15 @@ class IdentityService:
         session.touch(now)
         self._sessions.update(session)
         return CurrentUser(user=user, workspace=workspace, session=session)
+
+    # RF-17.3, RF-19.2: only the user of the session is changed.
+    def update_preferences(
+        self, current: CurrentUser, *, language: Language | None, theme: Theme | None
+    ) -> CurrentUser:
+        user = current.user
+        user.change_preferences(language=language, theme=theme)
+        self._users.update(user)
+        return current
 
     # RF-20.1, RB-19
     def request_password_reset(self, email: str) -> None:

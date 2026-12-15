@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { readStored, writeStored } from "../storage";
 
 export type Theme = "light" | "dark";
@@ -22,6 +23,28 @@ export function applyTheme(theme: Theme): void {
   document.documentElement.style.colorScheme = theme;
 }
 
-export function saveTheme(theme: Theme): void {
+// One theme for the whole page, shared by the toggle and the session (RF-19.2).
+let current: Theme | null = null;
+const listeners = new Set<() => void>();
+
+/** Applies the theme at once and remembers it in this browser. */
+export function setTheme(theme: Theme): void {
+  applyTheme(theme);
   writeStored(STORAGE_KEY, theme);
+  current = theme;
+  listeners.forEach((notify) => { notify(); });
+}
+
+function subscribe(notify: () => void): () => void {
+  listeners.add(notify);
+  return () => listeners.delete(notify);
+}
+
+function snapshot(): Theme {
+  current ??= initialTheme();
+  return current;
+}
+
+export function useTheme(): Theme {
+  return useSyncExternalStore(subscribe, snapshot);
 }

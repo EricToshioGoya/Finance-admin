@@ -8,8 +8,11 @@ const OPTIONS: { locale: Locale; Flag: () => React.JSX.Element; labelKey: "langu
   { locale: "en-US", Flag: FlagUS, labelKey: "language.enUS" },
 ];
 
-/** RF-17.1 and RF-17.2: flag toggle that switches the language without reloading. */
-export function LanguageToggle() {
+/**
+ * RF-17.1, RF-17.2: flag toggle that switches the language without reloading; `onChange` lets
+ * a signed-in screen save the choice as the user's preference (RF-17.3).
+ */
+export function LanguageToggle({ onChange }: { onChange?: (locale: Locale) => void }) {
   const { t, i18n } = useTranslation();
   return (
     <div role="group" aria-label={t("language.label")} className="flex items-center gap-1">
@@ -22,7 +25,10 @@ export function LanguageToggle() {
             aria-label={t(labelKey)}
             aria-pressed={active}
             title={t(labelKey)}
-            onClick={() => void changeLocale(locale)}
+            onClick={() => {
+              void changeLocale(locale);
+              onChange?.(locale);
+            }}
             className={`rounded-md p-1 transition-opacity focus-visible:outline-2 focus-visible:outline-accent ${
               active ? "opacity-100 ring-1 ring-border" : "opacity-50 hover:opacity-80"
             }`}

@@ -12,10 +12,11 @@ const base: Category[] = [
 ];
 
 /** In-memory fake of the categories API (contract of the S2 plan). */
-function fakeApi(opts: { inUse?: string[] } = {}) {
+function fakeApi(opts: { inUse?: string[]; language?: "pt-BR" | "en-US" } = {}) {
   let items = base.map((c) => ({ ...c }));
+  const me = { ...session, user: { ...session.user, language: opts.language ?? session.user.language } };
   const handlers = {
-    "GET /api/v1/auth/me": () => json(200, session),
+    "GET /api/v1/auth/me": () => json(200, me),
     "GET /api/v1/categories": () => json(200, { items }),
     "POST /api/v1/categories": async (r: Request) => {
       const body = (await r.json()) as Pick<Category, "name" | "kind" | "icon" | "color">;
@@ -198,8 +199,7 @@ describe("Categories screen", () => {
   });
 
   it("rf_02_1 shows the categories screen in Portuguese", async () => {
-    await i18n.changeLanguage("pt-BR");
-    fakeApi();
+    fakeApi({ language: "pt-BR" }); // the saved preference of the user (RF-17.3)
     renderApp("/categories");
     expect(await screen.findByRole("heading", { name: "Categorias" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Gastos" })).toHaveAttribute("aria-selected", "true");
