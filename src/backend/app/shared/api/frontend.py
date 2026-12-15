@@ -13,7 +13,8 @@ def mount_frontend(app: FastAPI, dist: Path) -> None:
         raise RuntimeError(f"Frontend build not found: {index}")
     app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
 
-    @app.get("/{path:path}", include_in_schema=False)
+    # HEAD answers like GET without a body (RFC 9110), e.g. for uptime checks.
+    @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     async def spa(path: str) -> FileResponse:
         # Unknown /api paths stay 404 instead of returning the SPA.
         if path.startswith("api/"):

@@ -78,6 +78,18 @@ def test_serves_frontend_from_same_origin(settings: Settings, tmp_path: Path) ->
     assert client.get("/api/v1/unknown").status_code == 404
 
 
+def test_head_on_frontend_routes_answers_like_get(settings: Settings, tmp_path: Path) -> None:
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "index.html").write_text("<html>spa</html>")
+    client = TestClient(create_app(settings.model_copy(update={"frontend_dist": tmp_path})))
+    for path in ("/", "/login"):
+        response = client.head(path)
+        assert response.status_code == 200
+        assert response.content == b""
+        assert response.headers["content-type"] == client.get(path).headers["content-type"]
+    assert client.head("/api/v1/unknown").status_code == 404
+
+
 def test_database_is_reachable(settings: Settings) -> None:
     app = create_app(settings)
     with app.state.session_factory() as session:
