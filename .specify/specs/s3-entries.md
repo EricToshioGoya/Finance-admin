@@ -2,7 +2,7 @@
 
 - **ID prefix:** clause IDs of the catalog (`docs/02-requirements.md`)
 - **Status:** Draft
-- **Related issues:** #38 (slice)
+- **Related issues:** #38 (slice); tasks in `.specify/tasks/s3-entries.md`
 
 ## Context
 
@@ -65,7 +65,7 @@ Approved by the product owner:
 - **Filters of the first version:** period (a month or a range of months, defaulting to the
   current month, RF-16.1), kind (income or expense) and category.
 
-Proposed in this spec, open for review in the pull request:
+Also approved by the product owner, after review of this spec:
 
 - The kind of an entry (income or expense) cannot change after creation; the user deletes it
   and registers a new one. The category must match the kind: income source for income,
