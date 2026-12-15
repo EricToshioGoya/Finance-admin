@@ -8,12 +8,15 @@ import datetime as dt
 from dataclasses import dataclass
 from uuid import UUID, uuid4
 
+from sqlalchemy.orm import Session as DbSession
+
 from app.categories.application.service import CategoryKind, CategoryService
 from app.entries.application.cursor import decode_cursor, encode_cursor
 from app.entries.domain.entry import Entry, EntryKind
 from app.entries.domain.errors import EntryNotFoundError
 from app.entries.domain.period import Period
 from app.entries.domain.ports import EntryFilter, EntryRepository, Position, Total
+from app.entries.infrastructure.repository import SqlEntryRepository
 from app.shared.domain.clock import Clock
 from app.shared.domain.money import Money
 
@@ -23,6 +26,7 @@ __all__ = [
     "EntryChanges",
     "EntryPage",
     "EntryService",
+    "entry_category_usage",
 ]
 
 MAX_PAGE_SIZE = 200
@@ -160,3 +164,8 @@ class EntryCategoryUsage:
 
     def reassign(self, workspace_id: UUID, source_id: UUID, target_id: UUID) -> int:
         return self._repo.reassign(workspace_id, source_id, target_id)
+
+
+def entry_category_usage(db: DbSession) -> EntryCategoryUsage:
+    """`UsageFactory` registered in the categories configuration by the app factory."""
+    return EntryCategoryUsage(SqlEntryRepository(db))

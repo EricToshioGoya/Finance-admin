@@ -6,6 +6,7 @@ from alembic import context
 from sqlalchemy import Column, Index, engine_from_config, pool
 
 import app.categories.infrastructure.models
+import app.entries.infrastructure.models
 import app.identity.infrastructure.models  # noqa: F401  # register tables in the metadata
 from app.config import get_settings
 from app.shared.infrastructure.db import Base
