@@ -168,7 +168,7 @@ def test_rf_04_2_delete_with_linked_records_refused(client: TestClient, app: Fas
     food = by_name(client, "Food")
     usage = FakeUsage(linked={UUID(food["id"]): 2})
     app.state.categories_config = CategoriesConfig(
-        clock=app.state.categories_config.clock, usages=[usage]
+        clock=app.state.categories_config.clock, usage_factories=[lambda _db: usage]
     )
     response = client.delete(f"{API}/{food['id']}")
     assert response.status_code == 409
@@ -181,7 +181,7 @@ def test_rf_04_3_move_records_reassigns_all(client: TestClient, app: FastAPI) ->
     food, housing = by_name(client, "Food"), by_name(client, "Housing")
     usage = FakeUsage(linked={UUID(food["id"]): 3})
     app.state.categories_config = CategoriesConfig(
-        clock=app.state.categories_config.clock, usages=[usage]
+        clock=app.state.categories_config.clock, usage_factories=[lambda _db: usage]
     )
     response = client.post(f"{API}/{food['id']}/move-records", json={"targetId": housing["id"]})
     assert response.status_code == 200

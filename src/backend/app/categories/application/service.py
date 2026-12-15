@@ -4,7 +4,7 @@ Plan: .specify/plans/s2-categories.md. Each public method runs inside the caller
 and is scoped by the workspace of the session (RB-03).
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 from uuid import UUID, uuid4
@@ -36,11 +36,19 @@ from app.shared.domain.language import Language
 
 __all__ = [
     "CategoriesConfig",
+    "Category",
+    "CategoryKind",
     "CategoryService",
     "CategoryUsage",
+    "UsageFactory",
+    "category_service",
     "create_default_categories",
     "list_categories",
 ]
+
+# Builds a module's CategoryUsage on the request's database session, so linked-record checks
+# run in the same transaction as the category operation (plan S3, linked records).
+UsageFactory = Callable[[DbSession], CategoryUsage]
 
 
 def create_default_categories(
@@ -57,8 +65,8 @@ def list_categories(db: DbSession, workspace_id: UUID) -> list[Category]:
 @dataclass(frozen=True, slots=True)
 class CategoriesConfig:
     clock: Clock
-    # Modules that link records to categories (S3 onwards); empty in S2.
-    usages: Sequence[CategoryUsage] = field(default_factory=tuple)
+    # Modules that link records to categories (entries from S3 onwards).
+    usage_factories: Sequence[UsageFactory] = field(default_factory=tuple)
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,9 +80,15 @@ class CategoryChanges:
 
 
 class CategoryService:
-    def __init__(self, repository: CategoryRepository, config: CategoriesConfig) -> None:
+    def __init__(
+        self,
+        repository: CategoryRepository,
+        config: CategoriesConfig,
+        usages: Sequence[CategoryUsage] = (),
+    ) -> None:
         self._repo = repository
         self._cfg = config
+        self._usages = tuple(usages)
 
     # RF-02.5
     def list_categories(self, workspace_id: UUID) -> list[Category]:
@@ -144,7 +158,7 @@ class CategoryService:
         if target is None:
             raise CategoryNotFoundError("targetId")
         ensure_move_target(source, target)
-        return sum(u.reassign(workspace_id, source_id, target_id) for u in self._cfg.usages)
+        return sum(u.reassign(workspace_id, source_id, target_id) for u in self._usages)
 
     # RF-02.3, RF-02.4, RB-05: called by modules that create records (S3 onwards)
     def ensure_usable_for_new_record(
@@ -163,4 +177,11 @@ class CategoryService:
         return category
 
     def _linked(self, workspace_id: UUID, category_id: UUID) -> int:
-        return sum(u.count_linked(workspace_id, category_id) for u in self._cfg.usages)
+        return sum(u.count_linked(workspace_id, category_id) for u in self._usages)
+
+
+def category_service(db: DbSession, config: CategoriesConfig) -> CategoryService:
+    """Service on the request session, with every registered CategoryUsage."""
+    return CategoryService(
+        SqlCategoryRepository(db), config, [make(db) for make in config.usage_factories]
+    )

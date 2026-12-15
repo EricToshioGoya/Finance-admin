@@ -29,7 +29,7 @@ class World:
         self.repo = InMemoryCategoryRepository()
         self.usage = FakeUsage()
         self.service = CategoryService(
-            self.repo, CategoriesConfig(clock=FixedClock(NOW), usages=[self.usage])
+            self.repo, CategoriesConfig(clock=FixedClock(NOW)), [self.usage]
         )
         self.workspace_id = uuid4()
         for category in default_categories(self.workspace_id, Language.EN_US, NOW):
