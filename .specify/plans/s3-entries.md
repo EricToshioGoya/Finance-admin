@@ -1,7 +1,7 @@
 # Plan: S3 — Income and expense entries
 
 - **Spec:** `.specify/specs/s3-entries.md`
-- **Status:** Draft
+- **Status:** Implemented
 
 ## Approach
 

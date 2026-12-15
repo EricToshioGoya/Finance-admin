@@ -1,7 +1,7 @@
 # Spec: S3 — Income and expense entries
 
 - **ID prefix:** clause IDs of the catalog (`docs/02-requirements.md`)
-- **Status:** Draft
+- **Status:** Implemented
 - **Related issues:** #38 (slice); tasks in `.specify/tasks/s3-entries.md`
 
 ## Context
