@@ -91,10 +91,10 @@ tests/               Integration and end-to-end tests
 
 ## 6. Current phase
 
-**Phase 4 — Implementation in slices.** S1 (authentication and workspace), S2 (categories) and
-S11/S12 (language and theme preferences) are implemented (`.specify/*/s1-auth-workspace.md`,
-`.specify/*/s2-categories.md`, `.specify/*/s11-s12-preferences.md`); next slices follow the
-backlog (S3 income and expense entries, #38).
+**Phase 4 — Implementation in slices.** S1 (authentication and workspace), S2 (categories),
+S3 (income and expense entries) and S11/S12 (language and theme preferences) are implemented
+(`.specify/*/s1-auth-workspace.md`, `.specify/*/s2-categories.md`, `.specify/*/s3-entries.md`,
+`.specify/*/s11-s12-preferences.md`); next slices follow the backlog (S4 recurring entries, #39).
 Use cases: `docs/02-use-cases.md`.
 
 ## 7. Commands
