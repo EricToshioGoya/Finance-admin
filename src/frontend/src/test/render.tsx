@@ -41,7 +41,7 @@ export const problem = (status: number, code: string, errors?: Record<string, st
   json(status, { type: "about:blank", status, code, ...(errors ? { errors } : {}) }, "application/problem+json");
 
 export const session = {
-  user: { id: "u1", email: "ana@example.com", language: "en-US" },
+  user: { id: "u1", email: "ana@example.com", language: "en-US", theme: null },
   workspace: {
     id: "w1",
     type: "personal",

@@ -9,6 +9,7 @@ from app.identity.api.schemas import (
     PasswordResetAccepted,
     PasswordResetConfirm,
     PasswordResetRequest,
+    PreferencesPatch,
     SessionOut,
     SignUpRequest,
     UserOut,
@@ -24,7 +25,10 @@ def _session_out(current: CurrentUser) -> SessionOut:
     ws = current.workspace
     return SessionOut(
         user=UserOut(
-            id=current.user.id, email=current.user.email.value, language=current.user.language
+            id=current.user.id,
+            email=current.user.email.value,
+            language=current.user.language,
+            theme=current.user.theme,
         ),
         workspace=WorkspaceOut(
             id=ws.id,
@@ -89,6 +93,13 @@ def log_out(request: Request, current: Current, identity: Identity) -> Response:
 @router.get("/me")
 def me(current: Current) -> SessionOut:
     return _session_out(current)
+
+
+@router.patch("/me/preferences")
+def update_preferences(body: PreferencesPatch, current: Current, identity: Identity) -> SessionOut:
+    return _session_out(
+        identity.update_preferences(current, language=body.language, theme=body.theme)
+    )
 
 
 @router.post("/password-reset", status_code=status.HTTP_202_ACCEPTED)

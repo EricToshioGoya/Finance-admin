@@ -24,6 +24,7 @@ from app.identity.infrastructure.models import (
 )
 from app.shared.domain.language import Language
 from app.shared.domain.money import Currency, Money
+from app.shared.domain.theme import Theme
 
 
 def _user(row: UserRow) -> User:
@@ -33,6 +34,7 @@ def _user(row: UserRow) -> User:
         password_hash=row.password_hash,
         language=Language(row.language),
         created_at=row.created_at,
+        theme=Theme(row.theme) if row.theme else None,
     )
 
 
@@ -47,6 +49,7 @@ class SqlUserRepository:
                 email=user.email.value,
                 password_hash=user.password_hash,
                 language=user.language.value,
+                theme=user.theme.value if user.theme else None,
                 created_at=user.created_at,
             )
         )
@@ -67,6 +70,7 @@ class SqlUserRepository:
         row = self._db.get_one(UserRow, user.id)
         row.password_hash = user.password_hash
         row.language = user.language.value
+        row.theme = user.theme.value if user.theme else None
         self._db.flush()
 
 
