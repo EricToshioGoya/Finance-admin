@@ -5,6 +5,8 @@ from fastapi import FastAPI
 from app.categories.api.router import router as categories_router
 from app.categories.application.service import CategoriesConfig
 from app.config import Settings, get_settings
+from app.entries.api.router import router as entries_router
+from app.entries.application.service import EntriesConfig, entry_category_usage
 from app.identity.api.router import router as identity_router
 from app.identity.application.service import IdentityConfig
 from app.identity.infrastructure.mailer import SmtpMailer
@@ -43,12 +45,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         clock=SystemClock(),
         public_url=settings.public_url.rstrip("/"),
     )
-    app.state.categories_config = CategoriesConfig(clock=SystemClock())
+    app.state.categories_config = CategoriesConfig(
+        clock=SystemClock(), usage_factories=[entry_category_usage]
+    )
+    app.state.entries_config = EntriesConfig(clock=SystemClock())
 
     register_problem_handlers(app)
     add_security_headers(app, hsts=settings.is_production)
     app.include_router(identity_router)
     app.include_router(categories_router)
+    app.include_router(entries_router)
     app.include_router(jobs_router)
     if settings.frontend_dist is not None:
         mount_frontend(app, settings.frontend_dist)  # must stay last: catch-all route

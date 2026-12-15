@@ -21,7 +21,7 @@ from app.shared.domain.clock import FixedClock
 from app.shared.domain.language import Language
 
 BACKEND = Path(__file__).resolve().parents[2]
-TABLES = "login_failures, password_reset_tokens, sessions, categories, workspaces, users"
+TABLES = "entries, login_failures, password_reset_tokens, sessions, categories, workspaces, users"
 
 
 @dataclass
