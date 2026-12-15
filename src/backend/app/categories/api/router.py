@@ -14,21 +14,25 @@ from app.categories.api.schemas import (
     MoveRecordsRequest,
     ReorderRequest,
 )
-from app.categories.application.service import CategoriesConfig, CategoryChanges, CategoryService
+from app.categories.application.service import (
+    CategoriesConfig,
+    CategoryChanges,
+    CategoryService,
+    category_service,
+)
 from app.categories.domain.category import Category
-from app.categories.infrastructure.repository import SqlCategoryRepository
 from app.identity.api.dependencies import Current
 from app.shared.api.deps import Db
 
 router = APIRouter(prefix="/api/v1/categories", tags=["categories"])
 
 
-def category_service(request: Request, db: Db) -> CategoryService:
+def categories(request: Request, db: Db) -> CategoryService:
     config: CategoriesConfig = request.app.state.categories_config
-    return CategoryService(SqlCategoryRepository(db), config)
+    return category_service(db, config)
 
 
-Categories = Annotated[CategoryService, Depends(category_service)]
+Categories = Annotated[CategoryService, Depends(categories)]
 
 
 def _out(c: Category) -> CategoryOut:

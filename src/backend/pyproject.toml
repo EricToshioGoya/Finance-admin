@@ -68,6 +68,6 @@ allow_indirect_imports = true
 [[tool.importlinter.contracts]]
 name = "Layers inside each module"
 type = "layers"
-containers = ["app.shared", "app.identity", "app.categories"]
+containers = ["app.shared", "app.identity", "app.categories", "app.entries"]
 layers = ["(api)", "(application)", "(infrastructure)", "domain"]
 exhaustive = false
