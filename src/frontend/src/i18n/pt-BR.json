@@ -49,7 +49,14 @@
       "same_category": "Escolha outra categoria.",
       "archived": "Escolha uma categoria ativa."
     },
-    "network": "Não foi possível falar com o servidor. Verifique sua conexão."
+    "network": "Não foi possível falar com o servidor. Verifique sua conexão.",
+    "entries": {
+      "not_found": "Este lançamento não existe mais.",
+      "amount_invalid": "Informe um valor maior que zero, com no máximo 2 casas decimais.",
+      "description_invalid": "Use no máximo 200 caracteres.",
+      "period_invalid": "Escolha um período de até 24 meses.",
+      "cursor_invalid": "A lista mudou. Recarregue e tente de novo."
+    }
   },
   "auth": {
     "email": "E-mail",
@@ -94,6 +101,7 @@
   "nav": {
     "label": "Principal",
     "home": "Início",
+    "entries": "Lançamentos",
     "categories": "Categorias"
   },
   "categories": {
@@ -172,5 +180,37 @@
       "pink": "Rosa",
       "brown": "Marrom"
     }
+  },
+  "entries": {
+    "title": "Lançamentos",
+    "kinds": {
+      "income": "Receitas",
+      "expense": "Despesas"
+    },
+    "new": {
+      "income": "Nova receita",
+      "expense": "Nova despesa"
+    },
+    "editTitle": "Editar lançamento",
+    "amount": "Valor",
+    "currency": "Moeda",
+    "date": "Data",
+    "category": "Categoria",
+    "description": "Descrição",
+    "allCategories": "Todas as categorias",
+    "from": "De",
+    "to": "Até",
+    "total": "Total no período:",
+    "empty": "Nenhum lançamento neste período.",
+    "scheduled": "Agendado",
+    "archivedCategory": "{{name}} (arquivada)",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar {{name}}",
+    "delete_named": "Excluir {{name}}",
+    "deleteTitle": "Excluir este lançamento?",
+    "deleteText": "Esta ação não pode ser desfeita.",
+    "loadMore": "Carregar mais"
   }
 }
