@@ -1,13 +1,17 @@
+import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n, { changeLocale } from "../../i18n";
 import { api, setCsrfToken } from "../../shared/api/client";
 import { fail, guarded } from "../../shared/api/call";
 import type { ProblemError } from "../../shared/api/problem";
 import type { components } from "../../shared/api/schema";
+import { setTheme } from "../../shared/theme/theme";
 
 export type Session = components["schemas"]["SessionOut"];
 type SignUpInput = components["schemas"]["SignUpRequest"];
 type LoginInput = components["schemas"]["LoginRequest"];
 type ResetConfirmInput = components["schemas"]["PasswordResetConfirm"];
+type PreferencesInput = components["schemas"]["PreferencesPatch"];
 
 export const SESSION_KEY = ["session"] as const;
 
@@ -95,4 +99,28 @@ export function useLogout() {
       queryClient.setQueryData(SESSION_KEY, null);
     },
   });
+}
+
+/** RF-17.3, RF-19.2: saves the language and/or theme as preferences of the signed-in user. */
+export function useSavePreferences() {
+  return useSessionMutation(async (body: PreferencesInput) => {
+    const { data, error, response } = await api.PATCH("/api/v1/auth/me/preferences", { body });
+    return data ?? fail(error, response);
+  });
+}
+
+/**
+ * RF-17.3, RF-19.2: applies the saved preferences whenever the session brings them (login,
+ * reload, a change made on another device). A user without a saved theme keeps the browser one.
+ */
+export function usePreferencesSync() {
+  const { data } = useSession();
+  const language = data?.user.language;
+  const theme = data?.user.theme;
+  useEffect(() => {
+    if (language !== undefined && language !== i18n.language) void changeLocale(language);
+  }, [language]);
+  useEffect(() => {
+    if (theme) setTheme(theme);
+  }, [theme]);
 }

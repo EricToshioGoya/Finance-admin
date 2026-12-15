@@ -1,14 +1,19 @@
 import { NavLink, Outlet, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import { useLogout } from "../features/auth/session";
+import { useLogout, usePreferencesSync, useSavePreferences } from "../features/auth/session";
 import { LanguageToggle } from "../shared/i18n/LanguageToggle";
 import { ThemeToggle } from "../shared/theme/ThemeToggle";
 
-/** Authenticated shell: brand, language flags, theme toggle and logout (RNF-05: little per screen). */
+/**
+ * Authenticated shell: brand, language flags, theme toggle and logout (RNF-05: little per screen).
+ * Language and theme are saved as preferences of the user (RF-17.3, RF-19.2).
+ */
 export function AppShell() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const logout = useLogout();
+  const savePreferences = useSavePreferences();
+  usePreferencesSync();
   return (
     <div className="min-h-dvh">
       <header className="border-b border-border bg-surface">
@@ -25,8 +30,8 @@ export function AppShell() {
             </nav>
           </div>
           <div className="flex items-center gap-3">
-            <LanguageToggle />
-            <ThemeToggle />
+            <LanguageToggle onChange={(language) => { savePreferences.mutate({ language }); }} />
+            <ThemeToggle onChange={(theme) => { savePreferences.mutate({ theme }); }} />
             <button
               type="button"
               onClick={() => { logout.mutate(undefined, { onSettled: () => void navigate("/login", { replace: true }) }); }}
