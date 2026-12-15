@@ -25,19 +25,19 @@
 }
 
 [data-theme="dark"] {
-  --app-bg: #0b1020;
-  --app-surface: #131a2c;
-  --app-subtle: #1b2338;
+  --app-bg: #050608;
+  --app-surface: #0f1219;
+  --app-subtle: #171b25;
   --app-text: #e7eaf3;
   --app-muted: #a0a9bd;
-  --app-border: #242d45;
+  --app-border: #222836;
   --app-accent: #8b93f8;
-  --app-on-accent: #0b1020;
+  --app-on-accent: #050608;
   --app-success: #4ade80;
   --app-danger: #f87171;
   --app-ink: #e7eaf3;
-  --app-on-ink: #0b1020;
-  --app-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.25);
+  --app-on-ink: #050608;
+  --app-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 20px rgb(0 0 0 / 0.4);
 }
 
 @theme inline {

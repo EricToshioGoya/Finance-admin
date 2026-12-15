@@ -22,12 +22,12 @@ and exposed to Tailwind as colors.
 
 | Token | Use | Light | Dark |
 |-------|-----|-------|------|
-| `bg` | Page background | `#f3f5fa` | `#0b1020` |
-| `surface` | Cards, header, dialogs | `#ffffff` | `#131a2c` |
-| `subtle` | Segmented control track, hover | `#eef1f7` | `#1b2338` |
+| `bg` | Page background | `#f3f5fa` | `#050608` |
+| `surface` | Cards, header, dialogs | `#ffffff` | `#0f1219` |
+| `subtle` | Segmented control track, hover | `#eef1f7` | `#171b25` |
 | `text` | Main text | `#0f172a` | `#e7eaf3` |
 | `muted` | Secondary text, labels | `#545e72` | `#a0a9bd` |
-| `border` | Card and control borders | `#e3e7ef` | `#242d45` |
+| `border` | Card and control borders | `#e3e7ef` | `#222836` |
 | `accent` | Primary action, active navigation | `#4f46e5` | `#8b93f8` |
 | `success` / `danger` | Income amounts / errors | `#15803d` / `#b91c1c` | `#4ade80` / `#f87171` |
 | `ink` | Theme button | `#0f172a` | `#e7eaf3` |
