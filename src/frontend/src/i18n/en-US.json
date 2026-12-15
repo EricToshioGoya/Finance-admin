@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Finance Admin",
-    "tagline": "Income, expenses and investments in one clear place."
+    "tagline": "Income, expenses and investments in one clear place.",
+    "headerTagline": "Personal finance management"
   },
   "language": {
     "label": "Language",
@@ -11,11 +12,23 @@
   "theme": {
     "label": "Theme",
     "toLight": "Switch to light theme",
-    "toDark": "Switch to dark theme"
+    "toDark": "Switch to dark theme",
+    "dark": "Dark theme",
+    "light": "Light theme"
   },
   "home": {
     "title": "Welcome",
-    "subtitle": "Your workspace will appear here."
+    "subtitle": "Choose where to start.",
+    "shortcuts": {
+      "entries": {
+        "title": "Entries",
+        "text": "Record income and expenses and follow the period's totals."
+      },
+      "categories": {
+        "title": "Categories",
+        "text": "Organize income sources, expenses, investments and liabilities."
+      }
+    }
   },
   "notFound": {
     "title": "Page not found",
@@ -179,7 +192,8 @@
       "violet": "Violet",
       "pink": "Pink",
       "brown": "Brown"
-    }
+    },
+    "subtitle": "Your categories, in the order they appear in forms."
   },
   "entries": {
     "title": "Entries",
@@ -200,7 +214,6 @@
     "allCategories": "All categories",
     "from": "From",
     "to": "To",
-    "total": "Total in the period:",
     "empty": "No entries in this period.",
     "scheduled": "Scheduled",
     "archivedCategory": "{{name}} (archived)",
@@ -211,6 +224,11 @@
     "delete_named": "Delete {{name}}",
     "deleteTitle": "Delete this entry?",
     "deleteText": "This action cannot be undone.",
-    "loadMore": "Load more"
+    "loadMore": "Load more",
+    "subtitle": "Income and expenses of the selected period, newest first.",
+    "totalOf": {
+      "income": "Total income ({{currency}})",
+      "expense": "Total expenses ({{currency}})"
+    }
   }
 }

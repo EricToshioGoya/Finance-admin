@@ -1,10 +1,16 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2, TrendingDown, TrendingUp } from "lucide-react";
 import { errorText } from "../../shared/api/problem";
 import { formatMoney } from "../../shared/format/money";
-import { Alert, Button } from "../../shared/ui/Button";
+import { ActionButton, Alert, Button } from "../../shared/ui/Button";
+import { Card } from "../../shared/ui/Card";
 import { Dialog, SecondaryButton } from "../../shared/ui/Dialog";
+import { CONTROL } from "../../shared/ui/form";
+import { IconButton } from "../../shared/ui/IconButton";
+import { PageHeader } from "../../shared/ui/PageHeader";
+import { SegmentedTabs } from "../../shared/ui/SegmentedTabs";
+import { StatCard } from "../../shared/ui/StatCard";
 import { useSession } from "../auth/session";
 import { useCategories } from "../categories/api";
 import { CategoryBadge } from "../categories/CategoryBadge";
@@ -15,8 +21,6 @@ import { CATEGORY_KIND, dateOf, ENTRY_KINDS, monthOf, type Entry, type EntryKind
 
 type Editing = { mode: "create" } | { mode: "edit"; entry: Entry } | null;
 
-const INPUT =
-  "rounded-md border border-border bg-surface px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 /** Entries screen (UC-05): one kind at a time, the period's entries newest first (RNF-05). */
 export function EntriesPage() {
@@ -73,64 +77,61 @@ export function EntriesPage() {
 
   return (
     <section className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">{t("entries.title")}</h1>
-        <button
-          type="button"
-          onClick={() => { setEditing({ mode: "create" }); }}
-          className="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-2 text-sm font-medium text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <Plus size={16} aria-hidden="true" />
-          {t(`entries.new.${kind}`)}
-        </button>
-      </div>
+      <PageHeader
+        title={t("entries.title")}
+        subtitle={t("entries.subtitle")}
+        action={
+          <ActionButton onClick={() => { setEditing({ mode: "create" }); }}>
+            <Plus size={16} aria-hidden="true" />
+            {t(`entries.new.${kind}`)}
+          </ActionButton>
+        }
+      />
 
-      <div role="tablist" aria-label={t("entries.title")} className="flex gap-1 border-b border-border">
-        {ENTRY_KINDS.map((k) => (
-          <button
-            key={k}
-            type="button"
-            role="tab"
-            aria-selected={k === kind}
-            onClick={() => { setKind(k); setCategoryId(null); }}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-accent ${
-              k === kind ? "border-accent text-text" : "border-transparent text-muted hover:text-text"
-            }`}
-          >
-            {t(`entries.kinds.${k}`)}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap items-end gap-3">
-        <label className="space-y-1 text-sm">
-          <span className="block font-medium">{t("entries.from")}</span>
-          <input type="month" value={from} onChange={(e) => { if (e.target.value) setFrom(e.target.value); }} className={INPUT} />
-        </label>
-        <label className="space-y-1 text-sm">
-          <span className="block font-medium">{t("entries.to")}</span>
-          <input type="month" value={to} min={from} onChange={(e) => { if (e.target.value) setTo(e.target.value); }} className={INPUT} />
-        </label>
-        <label className="space-y-1 text-sm">
-          <span className="block font-medium">{t("entries.category")}</span>
-          <select value={categoryId ?? ""} onChange={(e) => { setCategoryId(e.target.value || null); }} className={INPUT}>
-            <option value="">{t("entries.allCategories")}</option>
-            {ofKind.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+      <Card>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SegmentedTabs
+            label={t("entries.title")}
+            items={ENTRY_KINDS.map((k) => ({ value: k, label: t(`entries.kinds.${k}`) }))}
+            value={kind}
+            onChange={(k) => { setKind(k); setCategoryId(null); }}
+          />
+          <div className="grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-end">
+            <label className="space-y-1 text-sm">
+              <span className="block font-medium text-muted">{t("entries.from")}</span>
+              <input type="month" value={from} onChange={(e) => { if (e.target.value) setFrom(e.target.value); }} className={`${CONTROL} w-full`} />
+            </label>
+            <label className="space-y-1 text-sm">
+              <span className="block font-medium text-muted">{t("entries.to")}</span>
+              <input type="month" value={to} min={from} onChange={(e) => { if (e.target.value) setTo(e.target.value); }} className={`${CONTROL} w-full`} />
+            </label>
+            <label className="space-y-1 text-sm">
+              <span className="block font-medium text-muted">{t("entries.category")}</span>
+              <select value={categoryId ?? ""} onChange={(e) => { setCategoryId(e.target.value || null); }} className={`${CONTROL} w-full`}>
+                <option value="">{t("entries.allCategories")}</option>
+                {ofKind.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
+      </Card>
 
       {totals.length > 0 ? (
-        <p className="text-sm text-muted">
-          {t("entries.total")}{" "}
-          <span className="font-medium text-text">
-            {totals.map((x) => formatMoney(x.amount, i18n.language)).join(" · ")}
-          </span>
-        </p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {totals.map((x) => (
+            <StatCard
+              key={x.amount.currency}
+              label={t(`entries.totalOf.${kind}`, { currency: x.amount.currency })}
+              value={formatMoney(x.amount, i18n.language)}
+              icon={kind === "income" ? TrendingUp : TrendingDown}
+              tone={kind === "income" ? "green" : "red"}
+            />
+          ))}
+        </div>
       ) : null}
 
       {entries.error ? <Alert>{errorText(t, entries.error.problem.code)}</Alert> : null}
@@ -138,26 +139,28 @@ export function EntriesPage() {
 
       <div role="tabpanel" aria-label={t(`entries.kinds.${kind}`)}>
         {entries.isPending ? null : items.length === 0 ? (
-          <p className="text-muted">{t("entries.empty")}</p>
+          <Card>
+            <p className="text-muted">{t("entries.empty")}</p>
+          </Card>
         ) : (
-          <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
             {items.map((entry) => {
               const category = byId.get(entry.categoryId);
               const title = entry.description ?? category?.name ?? "";
               return (
-                <li key={entry.id} className="flex items-center gap-3 px-3 py-2">
+                <li key={entry.id} className="flex items-center gap-3 px-4 py-3">
                   {category ? <CategoryBadge icon={category.icon} color={category.color} /> : null}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate">{title}</p>
+                    <p className="truncate font-medium">{title}</p>
                     <p className="truncate text-sm text-muted">
                       {dateFormat.format(new Date(`${entry.date}T00:00:00Z`))}
                       {entry.description && category ? ` · ${category.name}` : ""}
                       {entry.scheduled ? (
-                        <span className="ml-2 rounded bg-bg px-1.5 py-0.5 text-xs font-medium text-text">{t("entries.scheduled")}</span>
+                        <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-200">{t("entries.scheduled")}</span>
                       ) : null}
                     </p>
                   </div>
-                  <span className="whitespace-nowrap font-medium tabular-nums">{formatMoney(entry.amount, i18n.language)}</span>
+                  <span className={`whitespace-nowrap font-semibold tabular-nums ${entry.kind === "income" ? "text-success" : ""}`}>{formatMoney(entry.amount, i18n.language)}</span>
                   <IconButton label={t("entries.edit", { name: title })} onClick={() => { setEditing({ mode: "edit", entry }); }}>
                     <Pencil size={18} />
                   </IconButton>
@@ -220,16 +223,3 @@ export function EntriesPage() {
   );
 }
 
-function IconButton({ label, children, ...props }: { label: string } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      {...props}
-      className="rounded-md p-1.5 text-muted hover:bg-bg hover:text-text focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-30"
-    >
-      <span aria-hidden="true">{children}</span>
-    </button>
-  );
-}

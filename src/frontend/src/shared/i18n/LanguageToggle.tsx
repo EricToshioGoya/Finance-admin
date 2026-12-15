@@ -29,8 +29,8 @@ export function LanguageToggle({ onChange }: { onChange?: (locale: Locale) => vo
               void changeLocale(locale);
               onChange?.(locale);
             }}
-            className={`rounded-md p-1 transition-opacity focus-visible:outline-2 focus-visible:outline-accent ${
-              active ? "opacity-100 ring-1 ring-border" : "opacity-50 hover:opacity-80"
+            className={`rounded-lg p-1.5 transition-opacity focus-visible:outline-2 focus-visible:outline-accent ${
+              active ? "bg-subtle opacity-100 ring-1 ring-border" : "opacity-50 hover:opacity-80"
             }`}
           >
             <Flag />

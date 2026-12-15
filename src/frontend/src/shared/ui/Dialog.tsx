@@ -19,14 +19,14 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-4 backdrop-blur-[2px] sm:items-center" onMouseDown={onClose}>
       <div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         onMouseDown={(e) => { e.stopPropagation(); }}
-        className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-xl border border-border bg-surface p-5 shadow-lg"
+        className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-border bg-surface p-6 shadow-xl"
       >
         <h2 id={titleId} className="mb-4 text-lg font-semibold">
           {title}
@@ -42,7 +42,7 @@ export function SecondaryButton(props: React.ButtonHTMLAttributes<HTMLButtonElem
     <button
       type="button"
       {...props}
-      className={`rounded-md border border-border px-4 py-2 font-medium hover:bg-bg focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-60 ${props.className ?? ""}`}
+      className={`rounded-lg border border-border bg-surface px-4 py-2 font-medium hover:bg-subtle focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-60 ${props.className ?? ""}`}
     />
   );
 }

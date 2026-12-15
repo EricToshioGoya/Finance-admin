@@ -1,12 +1,20 @@
 import { NavLink, Outlet, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
+import { House, LogOut, ReceiptText, Tags, type LucideIcon } from "lucide-react";
 import { useLogout, usePreferencesSync, useSavePreferences } from "../features/auth/session";
 import { LanguageToggle } from "../shared/i18n/LanguageToggle";
 import { ThemeToggle } from "../shared/theme/ThemeToggle";
+import { Brand } from "../shared/ui/Brand";
+
+const NAV: { to: string; key: "nav.home" | "nav.entries" | "nav.categories"; icon: LucideIcon; end: boolean }[] = [
+  { to: "/", key: "nav.home", icon: House, end: true },
+  { to: "/entries", key: "nav.entries", icon: ReceiptText, end: false },
+  { to: "/categories", key: "nav.categories", icon: Tags, end: false },
+];
 
 /**
- * Authenticated shell: brand, language flags, theme toggle and logout (RNF-05: little per screen).
- * Language and theme are saved as preferences of the user (RF-17.3, RF-19.2).
+ * Authenticated shell: brand, navigation, language flags, theme button and logout
+ * (docs/03-ui-guidelines.md). Language and theme are saved as preferences (RF-17.3, RF-19.2).
  */
 export function AppShell() {
   const { t } = useTranslation();
@@ -16,37 +24,33 @@ export function AppShell() {
   usePreferencesSync();
   return (
     <div className="min-h-dvh">
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-          <div className="flex items-center gap-6">
-            <span className="font-semibold tracking-tight">{t("app.name")}</span>
-            <nav aria-label={t("nav.label")} className="flex gap-4 text-sm">
-              <NavLink to="/" end className={navClass}>
-                {t("nav.home")}
+      <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
+          <Brand compact />
+          <nav aria-label={t("nav.label")} className="order-last flex w-full gap-1 overflow-x-auto md:order-none md:w-auto">
+            {NAV.map(({ to, key, icon: Icon, end }) => (
+              <NavLink key={to} to={to} end={end} className={navClass}>
+                <Icon size={16} aria-hidden="true" />
+                {t(key)}
               </NavLink>
-              <NavLink to="/entries" className={navClass}>
-                {t("nav.entries")}
-              </NavLink>
-              <NavLink to="/categories" className={navClass}>
-                {t("nav.categories")}
-              </NavLink>
-            </nav>
-          </div>
-          <div className="flex items-center gap-3">
+            ))}
+          </nav>
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <LanguageToggle onChange={(language) => { savePreferences.mutate({ language }); }} />
             <ThemeToggle onChange={(theme) => { savePreferences.mutate({ theme }); }} />
             <button
               type="button"
               onClick={() => { logout.mutate(undefined, { onSettled: () => void navigate("/login", { replace: true }) }); }}
               disabled={logout.isPending}
-              className="rounded-md px-2 py-1 text-sm text-muted hover:text-text focus-visible:outline-2 focus-visible:outline-accent"
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-2.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-subtle hover:text-text focus-visible:outline-2 focus-visible:outline-accent sm:px-3"
             >
-              {t("auth.logout")}
+              <LogOut size={16} aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">{t("auth.logout")}</span>
             </button>
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-10">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <Outlet />
       </main>
     </div>
@@ -54,7 +58,7 @@ export function AppShell() {
 }
 
 function navClass({ isActive }: { isActive: boolean }) {
-  return `rounded-sm py-1 focus-visible:outline-2 focus-visible:outline-accent ${
-    isActive ? "font-medium text-text" : "text-muted hover:text-text"
+  return `inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+    isActive ? "bg-accent/10 text-accent" : "text-muted hover:bg-subtle hover:text-text"
   }`;
 }

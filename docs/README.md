@@ -15,3 +15,4 @@ Documentation evolves with the project. Each document is created in the phase li
 | [adr/](adr/README.md)                      | Architecture Decision Records                             | 3+    |
 | [03-security.md](03-security.md)           | Security and SSDLC                                        | 3     |
 | [03-testing-strategy.md](03-testing-strategy.md) | Testing and quality strategy                         | 3     |
+| [03-ui-guidelines.md](03-ui-guidelines.md) | Visual language, tokens and UI components            | 4     |

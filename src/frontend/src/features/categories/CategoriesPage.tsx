@@ -2,8 +2,12 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Archive, ArchiveRestore, ChevronDown, ChevronUp, Pencil, Plus, Trash2 } from "lucide-react";
 import { errorText } from "../../shared/api/problem";
-import { Alert } from "../../shared/ui/Button";
+import { ActionButton, Alert } from "../../shared/ui/Button";
+import { Card } from "../../shared/ui/Card";
 import { Dialog } from "../../shared/ui/Dialog";
+import { IconButton } from "../../shared/ui/IconButton";
+import { PageHeader } from "../../shared/ui/PageHeader";
+import { SegmentedTabs } from "../../shared/ui/SegmentedTabs";
 import { useCategories, useCreateCategory, useReorderCategories, useUpdateCategory } from "./api";
 import { CategoryForm } from "./CategoryForm";
 import { DeleteCategoryDialog } from "./DeleteCategoryDialog";
@@ -40,45 +44,36 @@ export function CategoriesPage() {
 
   return (
     <section className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">{t("categories.title")}</h1>
-        <button
-          type="button"
-          onClick={() => { setEditing({ mode: "create" }); }}
-          className="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-2 text-sm font-medium text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <Plus size={16} aria-hidden="true" />
-          {t("categories.new")}
-        </button>
-      </div>
+      <PageHeader
+        title={t("categories.title")}
+        subtitle={t("categories.subtitle")}
+        action={
+          <ActionButton onClick={() => { setEditing({ mode: "create" }); }}>
+            <Plus size={16} aria-hidden="true" />
+            {t("categories.new")}
+          </ActionButton>
+        }
+      />
 
-      <div role="tablist" aria-label={t("categories.title")} className="flex gap-1 overflow-x-auto border-b border-border">
-        {CATEGORY_KINDS.map((k) => (
-          <button
-            key={k}
-            type="button"
-            role="tab"
-            aria-selected={k === kind}
-            onClick={() => { setKind(k); }}
-            className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-accent ${
-              k === kind ? "border-accent text-text" : "border-transparent text-muted hover:text-text"
-            }`}
-          >
-            {t(`categories.kinds.${k}`)}
-          </button>
-        ))}
-      </div>
+      <SegmentedTabs
+        label={t("categories.title")}
+        items={CATEGORY_KINDS.map((k) => ({ value: k, label: t(`categories.kinds.${k}`) }))}
+        value={kind}
+        onChange={setKind}
+      />
 
       {categories.error ? <Alert>{errorText(t, categories.error.problem.code)}</Alert> : null}
       {rowError ? <Alert>{errorText(t, rowError.problem.code)}</Alert> : null}
 
       <div role="tabpanel" aria-label={t(`categories.kinds.${kind}`)} className="space-y-6">
         {categories.isPending ? null : active.length === 0 ? (
-          <p className="text-muted">{t("categories.empty")}</p>
+          <Card>
+            <p className="text-muted">{t("categories.empty")}</p>
+          </Card>
         ) : (
-          <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
             {active.map((c, i) => (
-              <li key={c.id} className="flex items-center gap-3 px-3 py-2">
+              <li key={c.id} className="flex items-center gap-3 px-4 py-3">
                 <CategoryBadge icon={c.icon} color={c.color} />
                 <span className="min-w-0 flex-1 truncate">{c.name}</span>
                 <IconButton label={t("categories.moveUp", { name: c.name })} disabled={i === 0 || reorder.isPending} onClick={() => { move(c.id, -1); }}>
@@ -103,10 +98,10 @@ export function CategoriesPage() {
 
         {archived.length > 0 ? (
           <div className="space-y-2">
-            <h2 className="text-sm font-medium text-muted">{t("categories.archived")}</h2>
-            <ul className="divide-y divide-border rounded-xl border border-dashed border-border">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">{t("categories.archived")}</h2>
+            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-dashed border-border">
               {archived.map((c) => (
-                <li key={c.id} className="flex items-center gap-3 px-3 py-2 text-muted">
+                <li key={c.id} className="flex items-center gap-3 px-4 py-2.5 text-muted">
                   <CategoryBadge icon={c.icon} color={c.color} size="sm" />
                   <span className="min-w-0 flex-1 truncate">{c.name}</span>
                   <IconButton label={t("categories.unarchive", { name: c.name })} onClick={() => { update.mutate({ id: c.id, archived: false }); }}>
@@ -148,16 +143,3 @@ export function CategoriesPage() {
   );
 }
 
-function IconButton({ label, children, ...props }: { label: string } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      {...props}
-      className="rounded-md p-1.5 text-muted hover:bg-bg hover:text-text focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-30"
-    >
-      <span aria-hidden="true">{children}</span>
-    </button>
-  );
-}
